@@ -1,0 +1,220 @@
+/* Probier-Labor „Hinweis, wenn dein Kind zögert“ – Seitenrahmen um die echte Bühne.
+   Farben, Knöpfe und Bewegungs-Kurven sind aus der App übernommen (css/style.css, css/r2-system.css, css/r2-motion.css). */
+
+:root {
+  /* Bewegungs-Tokens der App (css/r2-motion.css) */
+  --t-tap: 90ms;     /* Tipp: Knopf drücken */
+  --t-short: 150ms;  /* kleine Zustandswechsel */
+  --t-base: 240ms;   /* Tabs, Karten */
+  --e-out: cubic-bezier(.2,.8,.2,1);   /* ankommen: schnell rein, weich aus */
+  --e-pop: cubic-bezier(.3,1.5,.5,1);  /* verspielt: schießt kurz übers Ziel */
+  --e-enter: cubic-bezier(.22,1,.36,1);
+  /* Auswahl-Sprache der App (css/r2-system.css): ausgewählt = weiß gefüllt, dunkle Schrift */
+  --sel-bg: #FFFFFF;
+  --sel-fg: #1E1430;
+  --sel-shadow: 0 6px 16px rgba(0,0,0,0.30);
+  --sec-bg: rgba(255,255,255,0.12);
+  /* Gesichtsfarbe von Gurgel (Rechner) */
+  --sk0: rgb(65,51,77);
+  --sk1: rgb(38,29,45);
+  --sk2: rgb(18,13,22);
+  --text: #F2F2F2;
+  --text-2: rgba(242,242,242,0.72);
+  /* Bühne: Maßstab (setzt labor.js), Ausschnitt der 390 × 844-Bühne */
+  --k: 1;
+  --crop-y: 40;
+  --crop-h: 736;
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+html { background: var(--sk2); }
+body {
+  min-height: 100vh;
+  background: radial-gradient(140% 900px at 50% 0%, var(--sk0) 0%, var(--sk1) 60%, var(--sk2) 100%) no-repeat, var(--sk2);
+  color: var(--text);
+  font-family: Nunito, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+button { font: inherit; color: inherit; -webkit-user-select: none; user-select: none; touch-action: manipulation; }
+button:focus-visible, a:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+
+/* ---------- Raster: Handy = untereinander, Computer = Text links, Bühne rechts ---------- */
+#page {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "kopf" "tabs" "buehne" "steuer";
+  gap: 14px;
+  padding: max(12px, env(safe-area-inset-top)) 16px max(28px, env(safe-area-inset-bottom));
+  max-width: 560px;
+  margin: 0 auto;
+}
+#kopf { grid-area: kopf; }
+#tabs { grid-area: tabs; }
+#buehne-box { grid-area: buehne; scroll-margin-top: 104px; }
+/* Handy: der Varianten-Schalter bleibt oben stehen, darunter passen Bühne und Uhr auf einen Bildschirm */
+@media (max-width: 899px) {
+  #tabs { position: sticky; top: max(8px, env(safe-area-inset-top)); z-index: 5; background: rgba(22,15,26,0.88); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08), 0 8px 20px rgba(0,0,0,0.35); }
+  .tab { min-height: 64px; }
+  h1 { font-size: 23px; }
+  #frage { font-size: 16px; }
+}
+#steuer { grid-area: steuer; }
+
+@media (min-width: 900px) {
+  #page {
+    max-width: 1240px;
+    grid-template-columns: minmax(380px, 520px) auto;
+    grid-template-rows: auto auto 1fr;
+    grid-template-areas: "kopf buehne" "tabs buehne" "steuer buehne";
+    column-gap: clamp(32px, 6vw, 96px);
+    row-gap: 18px;
+    padding: 24px 32px;
+    justify-content: center;
+    align-items: start;
+  }
+  #buehne-box { position: sticky; top: 24px; }
+}
+
+/* ---------- Kopf ---------- */
+#zurueck {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px;
+  color: var(--text-2); font-weight: 800; font-size: 16px; text-decoration: none;
+}
+#zurueck:active { opacity: 0.7; }
+h1 { text-wrap: balance; margin: 4px 0 6px; font-weight: 900; font-size: 26px; line-height: 1.15; letter-spacing: 0.1px; }
+#frage { margin: 0; color: var(--text-2); font-weight: 700; font-size: 17px; line-height: 1.4; }
+@media (min-width: 900px) { h1 { font-size: 32px; } #frage { font-size: 18px; } }
+
+/* ---------- Varianten-Schalter (weiße Platte gleitet, wie Segment-Auswahl der App) ---------- */
+#tabs {
+  position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px;
+  padding: 6px; border-radius: 26px; background: rgba(26,14,20,0.45); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08);
+}
+#platte {
+  position: absolute; left: 0; top: 6px; height: calc(100% - 12px); width: 0; border-radius: 20px;
+  background: var(--sel-bg); box-shadow: var(--sel-shadow); pointer-events: none;
+  transition: transform 300ms var(--e-pop); /* nur gleiten (die Breite ist bei allen drei Varianten gleich und springt nur beim Größe ändern) */
+}
+.tab {
+  position: relative; z-index: 1; min-height: 72px; padding: 8px 6px; border: 0; border-radius: 20px; background: transparent;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; cursor: pointer;
+  color: var(--text); transition: color var(--t-short) var(--e-out), transform var(--t-tap) var(--e-out);
+}
+.tab b { font-weight: 900; font-size: 22px; line-height: 1; }
+.tab span { font-weight: 800; font-size: 13px; line-height: 1.2; text-align: center; color: inherit; opacity: 0.85; }
+.tab.on { color: var(--sel-fg); }
+.tab.on span { opacity: 1; }
+.tab:active { transform: scale(0.95); }
+/* gewählte Variante: kleines Häkchen oben rechts */
+.tab .haken {
+  position: absolute; top: 6px; right: 8px; width: 20px; height: 20px; border-radius: 50%;
+  background: #3BAA6A; box-shadow: 0 2px 6px rgba(0,0,0,0.35); transform: scale(0); opacity: 0;
+  transition: transform 320ms var(--e-pop), opacity var(--t-short) var(--e-out);
+}
+.tab .haken::after { content: ""; position: absolute; left: 6.5px; top: 4px; width: 5px; height: 9px; border: solid #FFFFFF; border-width: 0 2.5px 2.5px 0; transform: rotate(45deg); }
+.tab.gewaehlt .haken { transform: scale(1); opacity: 1; }
+@media (min-width: 900px) { .tab span { font-size: 14px; } .tab { min-height: 80px; } }
+
+/* ---------- Bühne ---------- */
+#buehne-box { display: flex; flex-direction: column; align-items: center; gap: 12px; }
+#buehne {
+  position: relative; overflow: hidden;
+  width: calc(390px * var(--k)); height: calc(var(--crop-h) * 1px * var(--k));
+  border-radius: calc(28px * var(--k)); background: var(--sk2);
+  box-shadow: 0 0 0 1px rgba(255,255,255,0.07), 0 18px 48px rgba(0,0,0,0.45);
+  contain: layout paint;
+}
+#phone {
+  position: absolute; left: 0; top: 0; width: 390px; height: 844px;
+  transform-origin: 0 0; transform: scale(var(--k)) translateY(calc(var(--crop-y) * -1px));
+}
+#scene { position: absolute; left: 0; top: 0; display: block; overflow: visible; }
+/* Schrift der Zahn-Ziffern und des ×11 (aus css/style.css) */
+.tooth-digit { font-family: Nunito, sans-serif; font-weight: 800; font-size: 28px; text-anchor: middle; dominant-baseline: central; }
+.x11 { font-family: Nunito, sans-serif; font-weight: 900; font-size: 32px; letter-spacing: 1px; text-anchor: middle; dominant-baseline: central; }
+
+/* Modus-Anzeige (aus der laufenden App ausgelesen) */
+#modeChip {
+  position: absolute; left: 195px; top: 56px; height: 40px; transform: translateX(-50%);
+  display: flex; align-items: center; gap: 6px; padding: 0 16px; white-space: nowrap;
+  border-radius: 999px; background: rgba(26,14,20,0.45); border: 1px solid rgba(255,255,255,0.1);
+  color: #F2F2F2; font-weight: 900; font-size: 14px; pointer-events: none;
+}
+#modeChip svg { width: 18px; height: 18px; fill: none; stroke: #F2F2F2; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Zahlen-Tasten (aus css/style.css: .key, .key.ok, .key.bad) */
+#keypad { position: absolute; left: 0; top: 640px; width: 390px; height: 120px; }
+.key {
+  position: absolute; height: 56px; border: 0; border-radius: 18px; cursor: pointer; padding: 0;
+  background: linear-gradient(#3A2D40, #241A29); box-shadow: inset 0 2px 2px rgba(255,255,255,0.15), 0 4px 8px rgba(0,0,0,0.5);
+  color: #F2F1F4; font-weight: 800; font-size: 22px; display: grid; place-items: center;
+  transition: background var(--t-short) var(--e-out), transform var(--t-tap) var(--e-out);
+}
+.key:active, .key.down { transform: scale(0.96); }
+.key.ok { background: #3BAA6A; color: #fff; }
+.key.bad { background: rgba(255,107,107,0.2); box-shadow: inset 0 0 0 3px #FF6B6B, 0 4px 8px rgba(0,0,0,0.5); color: #F2F2F2; }
+
+/* ---------- Uhr unter der Bühne ---------- */
+#uhr { width: calc(390px * var(--k)); max-width: 100%; }
+#uhr-text { display: flex; justify-content: space-between; align-items: baseline; font-weight: 800; font-size: 14px; color: var(--text-2); margin-bottom: 8px; }
+#uhr-text b { color: var(--text); font-size: 18px; font-weight: 900; font-variant-numeric: tabular-nums; }
+#uhr-bahn { position: relative; height: 10px; border-radius: 5px; background: rgba(255,255,255,0.10); margin-bottom: 26px; }
+#uhr-fuell {
+  position: absolute; inset: 0; border-radius: 5px; background: rgba(255,255,255,0.55);
+  transform-origin: 0 50%; transform: scaleX(0); will-change: transform;
+}
+/* Marken: --at = Sekunde, die Bahn reicht bis 9 s */
+.marke { position: absolute; top: -3px; left: calc(var(--at) / 9 * 100%); width: 2px; height: 16px; margin-left: -1px; border-radius: 1px; background: rgba(255,255,255,0.45); }
+.marke em { position: absolute; top: 19px; left: 50%; transform: translateX(-50%); white-space: nowrap; font-style: normal; font-weight: 800; font-size: 11px; color: var(--text-2); }
+.marke.stark { background: #FFFFFF; width: 3px; margin-left: -1.5px; }
+.marke.stark em { color: var(--text); font-weight: 900; }
+.marke.aus { display: none; }
+.marke.da em { color: #FFFFFF; }
+
+/* ---------- Steuerung ---------- */
+#steuer { display: flex; flex-direction: column; gap: 14px; }
+.knopf {
+  display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%;
+  height: 60px; border: 0; border-radius: 999px; cursor: pointer; font-weight: 900; font-size: 18px;
+  transition: transform var(--t-base) var(--e-pop), background-color var(--t-short) var(--e-out), box-shadow var(--t-short) var(--e-out);
+}
+.knopf:active { transform: scale(0.95); transition-duration: var(--t-tap); transition-timing-function: var(--e-out); }
+.knopf svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+/* zweitrangig: helle Fläche mit Symbol + Wort */
+.knopf.zweit { background: var(--sec-bg); color: #F2F2F2; }
+.knopf.zweit:active { background: rgba(255,255,255,0.18); }
+/* Hauptknopf: orange (nur einer pro Seite) */
+.knopf.haupt { background: linear-gradient(#FFB24A, #E8711C); color: #2A1600; box-shadow: 0 6px 16px rgba(243,154,43,0.33); }
+/* Häkchen steht links neben dem Wort, ohne das Wort zu verschieben (nur Deckkraft und Größe bewegen sich, keine Breite) */
+#gefaellt-text { position: relative; }
+.knopf.haupt .ok { position: absolute; right: calc(100% + 8px); top: 50%; margin-top: -12px; opacity: 0; transform: scale(0.4); transition: opacity var(--t-short) var(--e-out), transform 320ms var(--e-pop); }
+.knopf.haupt.ist-gewaehlt .ok { opacity: 1; transform: scale(1); }
+
+/* schöne Umbrüche: nie ein einzelnes Wort in der letzten Zeile (dazu im HTML geschützte Leerzeichen) */
+#frage, #tipp, .warte-info, #rm-hinweis, #anders span { text-wrap: pretty; }
+#tipp, .warte-info, #gewaehlt, #rm-hinweis { margin: 0; color: var(--text-2); font-weight: 700; font-size: 15px; line-height: 1.4; }
+#gewaehlt { text-align: center; }
+#rm-hinweis { padding: 12px 14px; border-radius: 16px; background: rgba(255,255,255,0.06); }
+
+/* Wartezeit-Schalter: kleine Segment-Auswahl */
+#warte { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 6px 12px; padding: 14px 16px; border-radius: 20px; background: rgba(255,255,255,0.06); }
+.warte-titel { font-weight: 900; font-size: 16px; }
+.warte-info { grid-column: 1 / -1; font-size: 14px; }
+.seg { position: relative; display: grid; grid-template-columns: 1fr 1fr; padding: 4px; border-radius: 999px; background: rgba(26,14,20,0.45); }
+.seg button { position: relative; z-index: 1; min-width: 64px; height: 44px; border: 0; border-radius: 999px; background: transparent; cursor: pointer; font-weight: 900; font-size: 16px; color: var(--text); transition: color var(--t-short) var(--e-out); }
+.seg button.on { color: var(--sel-fg); }
+.seg-platte { position: absolute; left: 4px; top: 4px; width: calc(50% - 4px); height: calc(100% - 8px); border-radius: 999px; background: var(--sel-bg); box-shadow: var(--sel-shadow); transition: transform 280ms var(--e-pop); }
+.seg.zweite .seg-platte { transform: translateX(100%); }
+
+/* Was ist anders: ein Satz je Variante, die aktive ist hell */
+#anders { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+#anders li {
+  display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 18px;
+  background: rgba(255,255,255,0.04); color: var(--text-2); font-weight: 700; font-size: 15px; line-height: 1.4;
+  transition: background-color var(--t-base) var(--e-out), color var(--t-base) var(--e-out);
+}
+#anders li b { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,0.10); color: var(--text); font-weight: 900; font-size: 15px; transition: background-color var(--t-base) var(--e-out), color var(--t-base) var(--e-out); }
+#anders li.on { background: rgba(255,255,255,0.10); color: var(--text); }
+#anders li.on b { background: var(--sel-bg); color: var(--sel-fg); }

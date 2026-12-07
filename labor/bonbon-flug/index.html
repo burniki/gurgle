@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<!-- Probier-Probe „Bonbons fliegen ins Glas“ (r2, 7.12.).
+     Drei Varianten des Bonbon-Flugs nebeneinander zum Fühlen: A = so wie heute in der App, B = Prototyp 2 (Schwung + Feder-Fang),
+     C = wie B ohne Schwung und ohne Ring. Die Bühne zeigt ein Foto der echten App (Startseite bzw. Tagesaufgaben-Blatt),
+     darüber liegen die echten Teile (Bonbon-Zähler, Bonbon-Bild, „+N“) mit den CSS-Regeln der App.
+     Läuft offline aus dem Ordner (keine Server nötig). Die Wahl landet im Speicher „labor-wahl“ unter „bonbon-flug“. -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1E1E21">
+<title>Bonbons fliegen ins Glas · Probe</title>
+<link rel="stylesheet" href="css/app-teile.css">
+<link rel="stylesheet" href="css/probe.css">
+</head>
+<body>
+<main class="seite">
+
+  <header class="kopf">
+    <a class="zurueck" href="../index.html">← Alle Proben</a>
+    <h1>Bonbons fliegen ins Glas</h1>
+    <p>Wie sollen die Bonbons ins Glas fliegen, und wie soll das Glas sie auffangen?</p>
+  </header>
+
+  <!-- Varianten A / B / C: weiße Platte = gerade zu sehen -->
+  <nav class="tabs r2-seg" role="tablist" aria-label="Varianten">
+    <i class="plate" aria-hidden="true"></i>
+    <button role="tab" data-v="A"><span class="bu">A</span><span class="na">So wie jetzt</span><i class="wahl" aria-hidden="true"></i></button>
+    <button role="tab" data-v="B"><span class="bu">B</span><span class="na">Schwung und Feder</span><i class="wahl" aria-hidden="true"></i></button>
+    <button role="tab" data-v="C"><span class="bu">C</span><span class="na">Knackig ohne Schwung</span><i class="wahl" aria-hidden="true"></i></button>
+  </nav>
+
+  <!-- Bühne: Ausschnitt 390 × 512 der echten App, antippen = nochmal -->
+  <section class="buehne-rahmen">
+    <div class="buehne" data-ort="start20" role="button" tabindex="0" aria-label="Nochmal abspielen">
+      <div id="shell">
+        <!-- Startseite: Kopfzeile wie in der App (links Spieler, rechts Flamme; beide sind im Foto, hier nur Platzhalter) -->
+        <div class="sh-head" data-fuer="start">
+          <button class="d2c-pill" tabindex="-1" aria-hidden="true"><span class="ic-candy"></span><b>17</b></button>
+          <span class="platz-flamme" style="width: 58.4px; height: 40px; flex: none;"></span>
+        </div>
+        <!-- Tagesaufgaben-Blatt: Glas-Schild neben „Gurgels Glas“ (gleiche Lage wie in der App) -->
+        <span class="d2c-n" data-fuer="truhe" style="position: absolute; left: 229.66px; top: 279.5px;"><span class="ic-candy"></span><b>12</b></span>
+      </div>
+    </div>
+    <p class="tipp">Tippe auf das Bild, dann fliegen sie nochmal.</p>
+    <p class="hinweis" id="hinweis-truhe" hidden>So ist es heute wirklich: Im Tagesaufgaben-Blatt hüpft das Glas-Schild beim Landen nicht, nur die Zahl zählt hoch.</p>
+  </section>
+
+  <div class="knoepfe">
+    <button class="knopf haupt" id="nochmal">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+      Nochmal abspielen</button>
+    <button class="knopf zweit" id="gefaellt" aria-pressed="false"></button>
+  </div>
+
+  <section class="ort" aria-label="Wo und wie viele">
+    <div class="zeile"><b>Wo?</b>
+      <div class="r2-seg" id="orte" role="tablist" aria-label="Ort">
+        <i class="plate" aria-hidden="true"></i>
+        <button role="tab" data-ort="start20">Start +20</button>
+        <button role="tab" data-ort="start3">Start +3</button>
+        <button role="tab" data-ort="truhe">Truhe +5</button>
+      </div>
+    </div>
+    <div class="schalter">
+      <button id="zeitlupe" aria-pressed="false">Zeitlupe</button>
+      <button id="ton" aria-pressed="true">Ton an</button>
+    </div>
+  </section>
+
+  <section class="texte" aria-label="Was ist anders?">
+    <div class="satz" data-v="A"><i>A</i><span>Die Bonbons schweben immer gleich lang, werden kurz vor dem Glas langsamer, und das Glas hüpft bei jedem mit pinkem Schein.</span></div>
+    <div class="satz" data-v="B"><i>B</i><span>Jedes Bonbon holt kurz Schwung, saust dann ohne Bremsen ins Glas, und das Glas federt nach und blitzt mit einem weißen Ring.</span></div>
+    <div class="satz" data-v="C"><i>C</i><span>Wie B, nur ohne Schwung holen und ohne Ring: Die Bonbons sausen sofort los, so ist es am schnellsten vorbei.</span></div>
+    <p class="hinweis" id="hinweis-ruhe" hidden>Auf diesem Gerät ist „Bewegung reduzieren“ an. Hier läuft die Bewegung trotzdem, damit du vergleichen kannst.</p>
+    <p class="fuss">Deine Wahl merkt sich dieses Gerät. Mit der Zeitlupe (4 mal langsamer) siehst du das Schwung holen besser.</p>
+  </section>
+
+</main>
+<script src="js/pop-ton.js"></script>
+<script src="js/probe.js"></script>
+</body>
+</html>

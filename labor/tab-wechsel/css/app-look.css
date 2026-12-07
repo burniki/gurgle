@@ -1,0 +1,215 @@
+/* Aussehen der App für die Probe „Tabs unten wechseln“.
+   Alles hier ist aus der echten App übernommen (Quelle steht je Block dabei), nur auf das Probe-Handy (#phone) begrenzt.
+   Werte wurden in der laufenden App nachgemessen (Schriften, Farben, Abstände), damit die Probe genau so aussieht. */
+
+/* ---------- Bewegungs-Sprache: css/style.css :root ---------- */
+:root {
+  --t-tap: 90ms;     /* Tipp: Knopf drücken */
+  --t-short: 150ms;  /* kurz: kleine Zustandswechsel */
+  --t-base: 240ms;   /* Basis: Blätter, Karten, Tabs */
+  --t-sel: 180ms;    /* Auswahl-Platte gleitet */
+  --e-out: cubic-bezier(.2,.8,.2,1);     /* ankommen: schnell rein, weich aus */
+  --e-in: cubic-bezier(.4,0,1,1);        /* gehen: weich los, schnell weg */
+  --e-pop: cubic-bezier(.3,1.5,.5,1);    /* verspielt: schießt kurz übers Ziel */
+  --e-enter: cubic-bezier(.22,1,.36,1);  /* hereinkommen: sehr weich ausrollend */
+  --e-sel: cubic-bezier(.3,1.25,.5,1);   /* Auswahl: ganz sanftes Überschwingen der weißen Fläche */
+  --sel-bg: #FFFFFF;                     /* css/r2-system.css: Fläche von „ausgewählt“ */
+  --sel-fg: #1E1430;                     /* Schrift/Symbol auf der weißen Fläche */
+  --sel-shadow: 0 6px 16px rgba(0,0,0,0.30);
+}
+
+/* ---------- Das Handy: css/style.css #phone ---------- */
+#phone { position: relative; width: 390px; height: 844px; transform-origin: 0 0; border-radius: 52px; overflow: hidden; background: #101012; color: #F2F2F2;
+  font-family: Nunito, system-ui, sans-serif; box-shadow: 0 0 0 10px #1E1E21, 0 0 0 11px #333337, 0 30px 80px rgba(0,0,0,.6);
+  -webkit-user-select: none; user-select: none; isolation: isolate; }
+#phone * { box-sizing: border-box; }
+#phone button { font-family: inherit; border: 0; background: none; color: inherit; padding: 0; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#phone h1, #phone p { margin: 0; }
+#phone img { display: block; -webkit-user-drag: none; }
+#phone b { font-weight: 900; }
+#phone .sh-i { flex: none; }
+
+/* ---------- Seiten: css/shell.css .sh-page / .sh-scroll + js/r2-motion.js Geist ---------- */
+#phone .sh-page { position: absolute; inset: 0; z-index: 2; }
+#phone .sh-scroll { position: absolute; left: 0; right: 0; top: 0; bottom: 84px; overflow-y: auto; overflow-x: hidden; scrollbar-width: none; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
+#phone .sh-scroll::-webkit-scrollbar { display: none; }
+#phone .sh-inner { padding: 0 20px 32px; }
+/* css/r2-motion.css: die alte Seite liegt als „Geist“ darüber und blendet aus – eigene Ebene, nichts darin ist antippbar */
+#phone .r2m-ghost { pointer-events: none !important; contain: strict; will-change: opacity; }
+#phone .r2m-ghost * { pointer-events: none !important; }
+
+/* Hintergründe der vier Seiten (in der App nachgemessen) */
+#phone .pg-start { background: linear-gradient(#5A3F7C 0%, #44305F 24%, #2E2243 47%, #211B2E 71%, #131315 100%); } /* Startseite (Bühne hinter dem Monster) */
+#phone .pg-weg { background: linear-gradient(#4E6A30 0%, #26331A 52%, #131315 100%); }                             /* Lernpfad „Deine Reise“, Welt Schmatz (.up-pathpage) */
+#phone .pg-arena { background: linear-gradient(#6A2F48 0%, #2E1A2C 50%, #131315 100%); }                           /* Arena */
+#phone .pg-ich { background: radial-gradient(273px 380px at 50% 211px, #5E3F88 0%, #2E2046 50%, #141018 100%); }  /* css/upgrade.css .sh-page.up-mepage */
+
+/* ---------- Tableiste: css/shell.css 140–148 + css/r2-system.css 59–66 (weiße gleitende Platte) ---------- */
+#phone .sh-tabbar { position: absolute; left: 24px; top: 758px; width: 342px; height: 62px; padding: 0 8px; display: flex; justify-content: space-between; align-items: center; z-index: 4; isolation: isolate; }
+#phone .sh-tabbar button { position: relative; z-index: 1; flex: none; width: 52px; height: 52px; border-radius: 50%; background: rgba(255,255,255,0.08); display: grid; place-items: center; color: #D9D9DE;
+  transition: background var(--t-base) var(--e-out), color var(--t-base) var(--e-out), transform var(--t-base) var(--e-pop); }
+#phone .sh-tabbar button.on { background: transparent; color: var(--sel-fg); }
+#phone .sh-tabbar button:active, #phone .sh-tabbar button.press { transform: scale(0.94); }
+#phone .sh-tabbar button .sh-i { position: relative; z-index: 1; transition: transform var(--t-short) var(--e-out); }
+#phone .sh-tabbar button.on .sh-i { transform: scale(1.08); }
+/* die Platte: css/r2-system.css .r2-plate, Gleit-Zeit und Kurve aus css/r2-motion.css (--t-sel, --e-sel) */
+#phone .sh-tabbar .r2-plate { position: absolute; left: 0; top: 0; width: 52px; height: 52px; border-radius: 50%; background: var(--sel-bg); box-shadow: var(--sel-shadow); pointer-events: none; z-index: 0;
+  transition: transform var(--t-sel) var(--e-sel); }
+/* kleiner Punkt am Lernpfad-Tab (js/ui-daily.js .dq-tabdot: Tagesaufgabe offen) */
+#phone .dq-tabdot { position: absolute; right: -1px; top: -1px; width: 14px; height: 14px; border-radius: 50%; background: #FFB24A; z-index: 2; }
+/* nur in der Probe: zeigt, wo „Nochmal abspielen“ hintippt (gibt es in der App nicht) */
+#phone .tapfx { position: absolute; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; background: rgba(255,255,255,0.35); z-index: 5; pointer-events: none; opacity: 0; }
+
+/* ---------- Hauptknopf: css/r2-system.css #shell .sh-btn ---------- */
+#phone .sh-btn { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 100%; height: 64px; border-radius: 999px; background: #F39A2B; color: #2A1600;
+  box-shadow: 0 6px 16px rgba(243,154,43,0.33); font-weight: 900; font-size: 20px; line-height: 22px; letter-spacing: 1px; text-transform: uppercase;
+  transition: transform var(--t-base) var(--e-pop); }
+#phone .sh-btn:active { transform: scale(0.94); transition-duration: var(--t-tap); transition-timing-function: var(--e-out); }
+#phone .sh-btn.row { flex-direction: row; gap: 10px; font-size: 18px; }
+#phone .sh-btn small { margin-top: 3px; font-size: 13px; line-height: 14px; font-weight: 800; letter-spacing: 0; text-transform: none; }
+
+/* ======================================================================
+   Startseite (Tab „Monster“): js/ui-start.js, css/r2-einstieg.css, css/d2-candy.css
+   ====================================================================== */
+#phone .st { padding: 0 24px; }
+#phone .st-head { display: flex; align-items: center; height: 44px; margin-top: 58px; position: relative; z-index: 3; }
+#phone .sh-player { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px 0 6px; border-radius: 999px; background: rgba(26,14,20,0.45); font-weight: 900; font-size: 14px; color: #F2F2F2; }
+/* Abzeichen: kleines Monster auf farbiger Platte (css/r2-profil.css .r2p-badge) */
+#phone .r2p-badge { position: relative; flex: none; width: var(--s, 34px); height: var(--s, 34px); }
+#phone .r2p-badge .r2p-bplate { position: absolute; left: 6%; right: 6%; bottom: 0; height: 53%; border-radius: 8px; background: var(--kc, #F39A2B); box-shadow: 0 2px 4px rgba(0,0,0,0.3); }
+#phone .r2p-badge img { position: absolute; left: 1px; top: -2px; width: calc(var(--s, 34px) - 1px); height: calc(var(--s, 34px) - 1px); filter: url(#r2pDie1) drop-shadow(0 1px 1.5px rgba(0,0,0,0.38)); }
+#phone .d2c-pill { margin-left: auto; margin-right: 8px; display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px 0 12px; border-radius: 999px; background: rgba(26,14,20,0.45);
+  box-shadow: inset 0 0 0 1px rgba(242,99,156,0.4); color: #F6EFE2; font-weight: 900; font-size: 14px; }
+#phone .d2c-pill .sh-i { color: #F2639C; }
+#phone .sh-streak { display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px; border-radius: 999px; background: rgba(26,14,20,0.45); color: #F2F2F2; font-weight: 900; font-size: 14px; }
+#phone .sh-streak .sh-i { color: #8A8A90; }
+/* Bühne: großer Name hinter dem Monster (css/style.css #bigName), Nachbar-Monster schauen vom Rand herein */
+#phone .st-hero { position: relative; height: 374px; }
+#phone .st-name { position: absolute; left: -124px; width: 590px; top: 15px; height: 138px; display: flex; align-items: center; justify-content: center; font-family: Anton, Impact, sans-serif;
+  font-size: 92px; line-height: 1.5; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; color: #CDB6EA; pointer-events: none; }
+#phone .st-mon { position: absolute; left: 21px; top: 50px; width: 300px; height: 300px; filter: drop-shadow(0 18px 24px rgba(0,0,0,0.35)); }
+#phone .st-peek { position: absolute; top: 158px; width: 118px; height: 118px; opacity: 0.95; }
+#phone .st-peek.l { left: -84px; }
+#phone .st-peek.r { left: 308px; }
+#phone .st-home { position: absolute; left: 20px; top: 290px; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; background: rgba(26,14,20,0.8); color: #F6EFE2;
+  box-shadow: inset 0 0 0 2px rgba(246,239,226,0.4), 0 6px 16px rgba(0,0,0,0.5); }
+#phone .st-home::after { content: ''; position: absolute; right: 2px; top: 2px; width: 14px; height: 14px; border-radius: 50%; background: #F2639C; }
+#phone .r2-tert { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; margin: 0 auto; padding: 0 16px; border-radius: 24px; color: rgba(242,242,242,0.85); font-weight: 800; font-size: 16px; }
+/* Modus-Auswahl: weiße Platte auf „Geführt“ (css/r2-einstieg.css .r2-seg) */
+#phone .r2-seg { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); height: 66px; margin-top: 0; padding: 5px; border-radius: 999px; background: rgba(255,255,255,0.1); }
+#phone .r2-seg .plate { position: absolute; left: 5px; top: 5px; width: calc((100% - 10px) / 3); height: 56px; border-radius: 999px; background: var(--sel-bg); box-shadow: var(--sel-shadow); }
+#phone .r2-seg button { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; border-radius: 999px; font-weight: 900; font-size: 13px; line-height: 16px; color: rgba(242,242,242,0.85); }
+#phone .r2-seg button.on { color: var(--sel-fg); }
+#phone .st-hint { display: flex; align-items: center; justify-content: center; height: 40px; margin-top: 6px; text-align: center; font-weight: 700; font-size: 14px; line-height: 20px; color: #B3B3B8; }
+#phone .st .sh-btn { margin-top: 14px; }
+
+/* ======================================================================
+   Lernpfad (Tab „Weg“): js/ui-path.js + css/upgrade.css .up-pathpage
+   Die echte Seite ist eine große gezeichnete Karte (über 1000 Teile). Darum steht hier ein Bild der echten Seite,
+   aufgenommen in der laufenden App (Welt „Schmatz“, Runde 4, Handy 390 × 844, dreifach scharf, ohne Tableiste).
+   ====================================================================== */
+#phone .pg-weg .sh-scroll { bottom: 0; overflow: hidden; }  /* Bild geht wie die echte Seite bis ganz unten, die Tableiste liegt darüber */
+#phone .wg-bild { width: 390px; height: 844px; }
+/* gemeinsame Seiten-Titel (Arena, Ich): css/upgrade.css */
+#phone .up-ahd h1, #phone .up7-hd h1 { font-weight: 900; font-size: 28px; line-height: 35px; color: #F6EFE2; }
+
+/* ======================================================================
+   Arena: css/d2-arena.css 255–356 (Stadion), css/r2-system.css 516–521 (Einstellung), Schalter Duell | Training
+   ====================================================================== */
+#phone .up-ahd { position: relative; z-index: 3; display: flex; align-items: center; justify-content: space-between; height: 50px; margin-top: 56px; }
+#phone .up-ahd h1 { line-height: 38px; }
+#phone .d3-cup { display: flex; align-items: center; gap: 6px; height: 48px; padding: 0 12px; border-radius: 999px; background: rgba(26,14,20,0.45); font-weight: 900; font-size: 14px; color: #F2F2F2; }
+#phone .d3-stage { position: relative; z-index: 1; height: 356px; margin: -94px -20px 0; overflow: hidden; pointer-events: none; }
+#phone .d3-sky { position: absolute; inset: 0; background: radial-gradient(60% 46% at 50% 0%, rgba(255,150,190,0.20), transparent 70%), linear-gradient(#170D1B 0%, #22112A 52%, #2C1631 100%);
+  -webkit-mask-image: linear-gradient(#000 74%, transparent); mask-image: linear-gradient(#000 74%, transparent); }
+#phone .d3-sky::before { content: ''; position: absolute; left: 0; right: 0; top: 20px; height: 120px;
+  background-image: radial-gradient(circle, rgba(255,214,170,0.24) 0 1.2px, transparent 1.9px), radial-gradient(circle, rgba(190,170,255,0.18) 0 1px, transparent 1.6px);
+  background-size: 13px 11px, 17px 13px; background-position: 0 0, 6px 5px;
+  -webkit-mask-image: linear-gradient(transparent, #000 35%, #000 55%, transparent); mask-image: linear-gradient(transparent, #000 35%, #000 55%, transparent); }
+/* Scheinwerfer in Spielerfarbe (Farben aus color-mix vorgerechnet: Orange #FFB24A bzw. Blau #5BC0EB zu 45 % mit #FFF0CD) */
+#phone .d3-beam { position: absolute; top: -40px; width: 170px; height: 396px; transform-origin: 50% 0; clip-path: polygon(44% 0, 56% 0, 100% 100%, 0 100%); }
+#phone .d3-beam.l { left: -38px; transform: rotate(-24deg); animation: d3SwayL 7s ease-in-out infinite alternate;
+  background: linear-gradient(rgba(255,212,146,0.42), rgba(255,212,146,0.12) 55%, transparent 90%); }
+#phone .d3-beam.r { right: -38px; transform: rotate(24deg); animation: d3SwayR 7s ease-in-out -3.5s infinite alternate;
+  background: linear-gradient(rgba(181,218,218,0.42), rgba(181,218,218,0.12) 55%, transparent 90%); }
+#phone .d3-floor { position: absolute; left: -18%; right: -18%; bottom: -96px; height: 210px; border-radius: 50%; background: radial-gradient(closest-side, rgba(255,255,255,0.12), rgba(255,255,255,0.04) 70%, transparent);
+  box-shadow: inset 0 2px 0 rgba(255,255,255,0.10); -webkit-mask-image: linear-gradient(#000 26%, transparent 52%); mask-image: linear-gradient(#000 26%, transparent 52%); }
+#phone .d3-cast { position: absolute; left: 0; right: 0; top: 148px; bottom: 20px; }
+#phone .d3-vs { position: absolute; z-index: 3; left: 50%; top: 10px; width: 120px; margin-left: -60px; display: grid; place-items: center; transform: rotate(-8deg); }
+#phone .d3-vs b { position: relative; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 80px; line-height: 1; letter-spacing: 1px;
+  background: linear-gradient(180deg, #FFF3B0 10%, #FFC23C 55%, #F0801E 90%); -webkit-background-clip: text; background-clip: text; color: transparent; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 5px 0 #2A1530) drop-shadow(0 0 18px rgba(255,178,74,0.45)); }
+#phone .d3-vs .bolt { position: absolute; width: 132px; height: 132px; left: 50%; top: 50%; margin: -66px 0 0 -66px; opacity: 0.5; border-radius: 50%;
+  background: radial-gradient(closest-side, rgba(255,240,200,0.9), rgba(255,178,74,0.35) 55%, transparent); }
+#phone .d3-pod { position: absolute; bottom: 0; width: 124px; display: flex; flex-direction: column; align-items: center; }
+#phone .d3-pod.left { left: 20px; }
+#phone .d3-pod.right { right: 20px; }
+#phone .d3-pod .mon { position: relative; z-index: 2; }
+#phone .d3-pod.left .mon { transform: rotate(5deg); }
+#phone .d3-pod.right .mon { transform: rotate(-5deg); }
+#phone .d3-pod .bob { display: block; animation: d3Bob 2.8s ease-in-out infinite; }
+#phone .d3-pod.right .bob { animation-delay: -700ms; }
+#phone .d3-pod .mon img { width: 124px; height: 124px; filter: drop-shadow(0 10px 14px rgba(0,0,0,0.45)); }
+#phone .d3-pod .base { position: relative; z-index: 1; width: 116px; height: 52px; margin-top: -11px; display: flex; flex-direction: column; align-items: center; justify-content: center; padding-top: 14px;
+  border-radius: 0 0 50% 50% / 0 0 16px 16px; background: linear-gradient(var(--b1), var(--b2)); box-shadow: inset 0 -2px 0 rgba(0,0,0,0.25); }
+#phone .d3-pod .base::before { content: ''; position: absolute; left: 0; right: 0; top: -12px; height: 26px; border-radius: 50%; background: radial-gradient(70% 90% at 50% 40%, var(--t1), var(--t2)); box-shadow: inset 0 -2px 0 rgba(0,0,0,0.18); }
+#phone .d3-pod .base::after { content: ''; position: absolute; z-index: -1; left: -30%; right: -30%; bottom: -18px; height: 40px; border-radius: 50%; background: radial-gradient(closest-side, var(--glow), transparent); }
+#phone .d3-pod.left { --b1: #A8743A; --b2: #462F21; --t1: #FFC980; --t2: #C68A40; --glow: rgba(255,178,74,0.45); --dg: #FFECD2; }
+#phone .d3-pod.right { --b1: #427D9E; --b2: #223244; --t1: #8CD3F1; --t2: #4B94B8; --glow: rgba(91,192,235,0.45); --dg: #D6F0FA; }
+#phone .d3-pod .nm { position: relative; font-weight: 900; font-size: 16px; line-height: 19px; color: #FFF8EC; text-shadow: 0 1px 0 rgba(0,0,0,0.35); }
+#phone .d3-pod .dg { position: relative; font-weight: 800; font-size: 11px; line-height: 14px; color: var(--dg); opacity: 0.9; }
+@keyframes d3Bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes d3SwayL { from { transform: rotate(-28deg); } to { transform: rotate(-17deg); } }
+@keyframes d3SwayR { from { transform: rotate(28deg); } to { transform: rotate(17deg); } }
+/* großer Schalter Duell | Training (css/d2-arena.css .d3-switch + r2-system.css: Platte weiß) */
+#phone .d3-switch { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr 1fr; height: 64px; margin-top: 8px; padding: 4px; border-radius: 999px; background: rgba(255,255,255,0.12); }
+#phone .d3-switch .thumb { position: absolute; left: 4px; top: 4px; bottom: 4px; width: calc(50% - 4px); border-radius: 999px; background: var(--sel-bg); box-shadow: var(--sel-shadow); }
+#phone .d3-switch button { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 10px; border-radius: 999px; text-align: left; color: #D8D2E0; }
+#phone .d3-switch button > span { display: flex; flex-direction: column; }
+#phone .d3-switch b { font-size: 17px; line-height: 20px; }
+#phone .d3-switch small { font-weight: 800; font-size: 11px; line-height: 14px; color: #8F8698; }
+#phone .d3-switch button.on { color: var(--sel-fg); }
+#phone .d3-switch button.on small { color: rgba(30,20,48,0.7); }
+#phone .r2-arsum { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 56px; margin-top: 12px; padding: 0 14px 0 16px; border-radius: 20px; background: rgba(255,255,255,0.08); color: #F2F2F2; text-align: left; }
+#phone .r2-arsum .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+#phone .r2-arsum .tx small { font-weight: 900; font-size: 11px; line-height: 14px; letter-spacing: 1.2px; color: #8A8A90; }
+#phone .r2-arsum .tx b { font-size: 18px; line-height: 24px; }
+#phone .d3-how { text-wrap: balance; margin: 8px 8px 0; text-align: center; font-weight: 800; font-size: 13px; line-height: 18px; color: #B3A8BF; }
+#phone .up-arena .sh-btn { margin-top: 128px; }
+
+/* ======================================================================
+   Ich-Seite: css/upgrade.css .up7-hd, css/r2-profil.css (.r2p-id, Sticker-Karte, Stufe, Tricks)
+   ====================================================================== */
+#phone .up7-hd { display: flex; align-items: center; justify-content: space-between; height: 44px; margin: 56px 0 16px; }
+#phone .up7-hd h1 { line-height: 34px; letter-spacing: -0.3px; }
+#phone .up7-hd .r { display: flex; gap: 10px; }
+#phone .r2p-swpill { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px 0 6px; border-radius: 999px; background: rgba(255,255,255,0.12); font-weight: 800; font-size: 15px; color: #F2F2F2; }
+#phone .sh-round { width: 44px; height: 44px; border-radius: 22px; display: grid; place-items: center; background: rgba(255,255,255,0.06); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.12); color: #F2EDF6; }
+#phone .r2p-id { padding: 16px; border-radius: 28px; background: #3A2A5C; box-shadow: 0 12px 32px rgba(0,0,0,0.32); color: #F6EFE2; }
+#phone .r2p-idtop { display: flex; align-items: center; gap: 16px; }
+/* Sticker-Karte: Monster mit weißem Stanzrand auf farbiger Platte, leicht schief geklebt */
+#phone .r2p-card { --w: 128px; position: relative; flex: none; width: var(--w); height: 146px; }
+#phone .r2p-card .r2p-plate { position: absolute; left: 0; right: 0; bottom: 0; top: 38px; border-radius: 21.76px; background: #F39A2B; box-shadow: 0 8px 18px rgba(0,0,0,0.32); }
+#phone .r2p-card .r2p-art { position: absolute; left: 50%; top: -4px; width: 115px; height: 115px; transform: translateX(-50%) rotate(2.18deg); filter: url(#r2pDie3) drop-shadow(0 4px 5px rgba(0,0,0,0.34)); }
+#phone .r2p-card .r2p-nm { position: absolute; left: 8px; right: 8px; bottom: 7px; text-align: center; font-family: 'Baloo 2', Nunito, sans-serif; font-weight: 800; font-size: 17.92px; line-height: 20.6px; letter-spacing: 0.1px; color: #1E1430; }
+#phone .r2p-idtx { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; min-width: 0; }
+#phone .r2p-idtx small { font-weight: 900; font-size: 12px; line-height: 16px; letter-spacing: 1.2px; text-transform: uppercase; color: #CDBEE6; }
+#phone .r2p-title { display: flex; align-items: center; gap: 6px; font-family: 'Baloo 2', Nunito, sans-serif; font-weight: 800; font-size: 22px; line-height: 28px; color: #FFD15C; }
+#phone .r2p-age { font-weight: 700; font-size: 14px; line-height: 20px; color: #D8CCEA; }
+#phone .r2p-chg { display: flex; align-items: center; gap: 6px; height: 48px; margin: 4px 0 0 -12px; padding: 0 12px; font-weight: 800; font-size: 16px; color: rgba(242,242,242,0.8); }
+#phone .r2p-lv { margin-top: 14px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,0.10); }
+#phone .r2p-lvbar { display: flex; align-items: center; gap: 10px; }
+#phone .r2p-lvs { width: 32px; height: 32px; flex: none; border-radius: 50%; display: grid; place-items: center; font-family: Anton, 'Lilita One', sans-serif; font-size: 18px; line-height: 18px; background: #FFD15C; color: #1E1430; }
+#phone .r2p-lvs.nx { background: rgba(255,255,255,0.14); color: #F2F2F2; }
+#phone .r2p-lvbar .bar { flex: 1; height: 12px; border-radius: 6px; background: rgba(0,0,0,0.3); overflow: hidden; }
+#phone .r2p-lvbar .bar u { display: block; height: 100%; border-radius: 6px; background: #FFD15C; }
+#phone .r2p-lv p { margin-top: 8px; font-weight: 700; font-size: 14px; line-height: 20px; color: #EDE5F7; }
+#phone .sh-gtitle { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 28px 0 12px; font-weight: 900; font-size: 12px; line-height: 16px; letter-spacing: 1.2px; text-transform: uppercase; color: #8A8A90; }
+#phone .sh-gtitle em { font-style: normal; font-size: 13px; letter-spacing: 0.4px; text-transform: none; color: #8F8698; }
+#phone .r2p-tricks { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+#phone .r2p-trick { display: flex; align-items: center; gap: 10px; height: 84px; padding: 12px; border-radius: 20px; background: rgba(255,255,255,0.07); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.08); color: #F2F2F2; text-align: left; }
+#phone .r2p-trick img { width: 44px; height: 44px; flex: none; }
+#phone .r2p-trick .tx { display: flex; flex-direction: column; align-items: flex-start; gap: 5px; }
+#phone .r2p-trick b { font-family: Anton, 'Lilita One', sans-serif; font-weight: 400; font-size: 26px; line-height: 26px; letter-spacing: 0.4px; color: #FFFFFF; }
+#phone .r2p-trick .st { display: flex; align-items: center; gap: 5px; height: 26px; padding: 0 10px 0 6px; border-radius: 13px; background: #FFD15C; color: #1E1430; font-weight: 900; font-size: 13px; line-height: 16px; }
+#phone .r2p-trick .st.off { background: rgba(255,255,255,0.10); color: #D8D2E0; padding: 0 10px; }

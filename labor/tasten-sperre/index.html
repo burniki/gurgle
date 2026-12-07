@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0D0D0F">
+<title>Probe · Tippen, während Gurgel putzt</title>
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/app-teile.css">
+<link rel="stylesheet" href="css/labor.css">
+</head>
+<body>
+<!-- Probier-Labor r2 · Probe „tasten-sperre“: drei Varianten zum Ausprobieren, was mit einem Tipp passiert, während die Bürste putzt. -->
+<main class="lab">
+  <header class="kopf">
+    <a class="zurueck" href="../index.html"><span aria-hidden="true">←</span> Alle Proben</a>
+    <h1>Tippen, während Gurgel putzt</h1>
+    <p class="frage">Was soll passieren, wenn dein Kind schon die nächste Ziffer tippt, während die Bürste noch putzt?</p>
+    <p class="warum">Nach jeder richtigen Ziffer putzt die Bürste, etwa 30 Mal pro Spiel. Heute gehen Tipps in dieser Zeit ohne Ton verloren, und schnelle Kinder können denken, die Taste sei kaputt.</p>
+  </header>
+
+  <div class="tabs" role="tablist" aria-label="Varianten">
+    <i class="platte" aria-hidden="true"></i>
+    <button type="button" role="tab" data-v="A"><b>A</b><span>So wie jetzt</span><i class="haken" aria-hidden="true"></i></button>
+    <button type="button" role="tab" data-v="B"><b>B</b><span>Tipps merken</span><i class="haken" aria-hidden="true"></i></button>
+    <button type="button" role="tab" data-v="C"><b>C</b><span>Schnell frei</span><i class="haken" aria-hidden="true"></i></button>
+  </div>
+
+  <section class="karte" aria-label="Zum Ausprobieren">
+    <div class="ziel">
+      <div class="ziel-links">
+        <span class="ziel-titel">Tippe der Reihe nach</span>
+        <div class="chips" id="chips"></div>
+      </div>
+      <div class="werte">
+        <span class="wert weg">Verloren <b id="weg">0</b></span>
+        <span class="wert">Dauer <b id="zeit">…</b></span>
+      </div>
+    </div>
+    <div class="rahmen" id="rahmen">
+      <div class="buehne" id="buehne">
+        <!-- „welt“ = der echte Handy-Bildschirm der App (390 × 844), davon sieht man y 236 bis 776: Mund und Tastenfeld -->
+        <div class="welt" id="welt">
+          <img class="platte-bild" id="platteOhne" src="bilder/platte-ohne.webp" alt="">
+          <img class="platte-bild" id="platteSpot" src="bilder/platte.webp" alt="">
+          <svg id="mund" viewBox="0 0 390 844" width="390" height="844" aria-hidden="true"></svg>
+          <svg id="fx" viewBox="0 0 390 844" width="390" height="844" aria-hidden="true"></svg>
+          <div id="keypad" aria-label="Tastenfeld"></div>
+          <div id="putz"></div>
+        </div>
+      </div>
+    </div>
+    <p class="demo-hinweis" id="demoHinweis" aria-live="polite"></p>
+  </section>
+
+  <section class="unterschied" aria-label="Was ist anders?">
+    <ul>
+      <li data-v="A"><b>A</b><span>So ist es heute: Nach jeder richtigen Ziffer sind die Tasten fast eine Sekunde gesperrt, und ein Tipp in dieser Zeit verschwindet ohne Ton.</span></li>
+      <li data-v="B"><b>B</b><span>Die Sperre bleibt gleich lang, aber Tipps in dieser Zeit klicken hörbar und werden gemerkt. Die Ziffern fliegen danach eine nach der anderen in die Zähne.</span></li>
+      <li data-v="C"><b>C</b><span>Der nächste Zahn ist schon nach einer Drittelsekunde bereit, und die Bürste putzt im Hintergrund weiter. Tipps davor werden auch gemerkt.</span></li>
+    </ul>
+  </section>
+
+  <div class="aktionen">
+    <div class="reihe steuer">
+      <button type="button" class="knopf zweit" id="nochmal">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+        Nochmal abspielen
+      </button>
+      <div class="tempo" role="group" aria-label="Tempo im Beispiel">
+        <span class="tempo-titel">Tempo im Beispiel</span>
+        <div class="tempo-knoepfe">
+          <button type="button" data-t="ruhig">ruhig</button>
+          <button type="button" data-t="flott" class="on">flott</button>
+          <button type="button" data-t="blitz">sehr flott</button>
+        </div>
+      </div>
+    </div>
+    <div class="reihe wahl">
+      <button type="button" class="knopf haupt" id="gefaellt">Das gefällt mir</button>
+      <span class="gemerkt" id="gemerkt" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="gemerktText">Gemerkt</span>
+      </span>
+    </div>
+  </div>
+
+  <p class="hinweis" id="rmHinweis" hidden>Auf deinem Gerät ist „Weniger Bewegung“ eingeschaltet. Hier läuft die Bewegung trotzdem voll, damit du sie beurteilen kannst.</p>
+  <p class="hinweis nur-pc">Am Computer kannst du auch die Zahlen-Tasten der Tastatur nehmen.</p>
+  <p class="hinweis klein">Nachgebaut aus der echten App: gleiche Bilder, gleiche Zeiten. Nur der Wechsel zur nächsten Aufgabe ist vereinfacht (ohne Augen und Kauen, gleich lang).</p>
+</main>
+<script src="js/daten.js"></script>
+<script src="js/labor.js"></script>
+</body>
+</html>

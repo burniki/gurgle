@@ -1,0 +1,88 @@
+/* Seite der Probe „Bonbons fliegen ins Glas“ (nur das Drumherum; die App-Teile stehen in app-teile.css).
+   Farben aus der App: Hintergrund #1E1E21 → #111113, Text #F2F2F2 / #B3B3B8, Orange #F39A2B (Hauptknopf),
+   ausgewählt = weiß gefüllt mit dunkler Schrift #1E1430. Abstände 4 · 8 · 12 · 16 · 24 · 32. */
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: #111113; }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; background: linear-gradient(180deg, #1E1E21 0, #111113 900px) #111113; color: #F2F2F2;
+  font-family: Nunito, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+button { font-family: inherit; }
+button:focus-visible, a:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+
+/* ---------- Raster: Handy = eine Spalte, PC = Bühne links, alles andere rechts ---------- */
+.seite { display: grid; gap: 16px; padding: 12px 16px 32px; max-width: 520px; margin: 0 auto;
+  grid-template-areas: "kopf" "tabs" "buehne" "knoepfe" "ort" "texte"; }
+.kopf { grid-area: kopf; } .tabs { grid-area: tabs; } .buehne-rahmen { grid-area: buehne; } .knoepfe { grid-area: knoepfe; } .ort { grid-area: ort; } .texte { grid-area: texte; }
+@media (min-width: 900px) {
+  .seite { max-width: none; min-height: 100vh; padding: 24px 32px; align-content: center; justify-content: center; column-gap: 48px; row-gap: 20px;
+    grid-template-columns: auto 440px; grid-template-rows: auto auto auto auto 1fr;
+    grid-template-areas: "buehne kopf" "buehne tabs" "buehne knoepfe" "buehne ort" "buehne texte"; }
+  .buehne-rahmen { align-self: center; }
+}
+
+/* ---------- Kopf ---------- */
+.zurueck { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 12px 0 4px; margin-left: -4px; border-radius: 999px; color: #B3B3B8; font-weight: 800; font-size: 15px; text-decoration: none; }
+.zurueck:active { background: rgba(255,255,255,0.08); }
+.kopf h1 { margin: 2px 0 6px; font-weight: 900; font-size: 24px; line-height: 30px; color: #F6EFE2; }
+.kopf p { margin: 0; color: #B3B3B8; font-weight: 700; font-size: 15px; line-height: 21px; text-wrap: pretty; }
+@media (min-width: 900px) { .kopf h1 { font-size: 30px; line-height: 36px; } .kopf p { font-size: 17px; line-height: 24px; } }
+
+/* ---------- Varianten-Leiste A / B / C (Optik: Auswahl-Leiste der App) ---------- */
+.tabs.r2-seg { min-height: 74px; }
+.tabs.r2-seg button { min-height: 64px; }
+.tabs.r2-seg button .bu { font-weight: 900; font-size: 20px; line-height: 22px; }
+.tabs.r2-seg button .na { font-size: 13px; line-height: 16px; text-align: center; text-wrap: balance; }
+/* Häkchen an der Variante, die dir gefällt (Grün wie die Haken der Tagesaufgaben) */
+.tabs .wahl { position: absolute; right: 6px; top: 2px; width: 20px; height: 20px; border-radius: 50%; display: none; place-items: center; background: #7CD64A; box-shadow: 0 0 0 2.5px #1A1520; }
+.tabs button.gewaehlt .wahl { display: grid; animation: hakenPop 420ms cubic-bezier(.2,1.6,.4,1); }
+@keyframes hakenPop { 0% { transform: scale(0.4); } 60% { transform: scale(1.3); } 100% { transform: scale(1); } }
+
+/* ---------- Bühne ---------- */
+.buehne-rahmen { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+.buehne { position: relative; width: 100%; aspect-ratio: 390 / 512; border-radius: 28px; overflow: hidden; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  background: #1A1520; box-shadow: 0 0 0 1.5px rgba(255,255,255,0.10), 0 20px 50px rgba(0,0,0,0.5); touch-action: manipulation; }
+@media (min-width: 900px) { .buehne { width: calc(min(100vh - 64px, 666px) * 390 / 512); } }
+.buehne #shell { transform-origin: 0 0; background-size: 390px 512px; background-repeat: no-repeat; }
+.buehne[data-ort^="start"] #shell { background-image: url(../bilder/start.webp); }
+.buehne[data-ort="truhe"] #shell { background-image: url(../bilder/truhe.webp); }
+.tipp { margin: 0; color: #8A8A90; font-weight: 700; font-size: 13px; line-height: 18px; text-align: center; }
+/* weißer Ring beim Fang (Variante B) */
+#shell .lb-ring { position: absolute; z-index: 39; border-radius: 50%; border: 3px solid #FFFFFF; pointer-events: none; opacity: 0; }
+
+/* ---------- Knöpfe unter der Bühne ---------- */
+.knoepfe { display: grid; grid-template-columns: 1fr; gap: 10px; }
+.knopf { display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 64px; padding: 0 16px; border: 0; border-radius: 999px; cursor: pointer;
+  font-weight: 900; font-size: 17px; line-height: 20px; -webkit-tap-highlight-color: transparent; transition: transform var(--t-base) var(--e-pop), background-color var(--t-short) var(--e-out), color var(--t-short) var(--e-out); }
+.knopf:active { transform: scale(0.94); transition-duration: var(--t-tap); transition-timing-function: var(--e-out); }
+.knopf.haupt { background: #F39A2B; color: #2A1600; box-shadow: 0 6px 16px rgba(243,154,43,0.33); }
+.knopf.zweit { min-height: 56px; background: rgba(255,255,255,0.12); color: #F2F2F2; font-weight: 800; }
+.knopf.zweit.an { background: #FFFFFF; color: #1E1430; font-weight: 900; box-shadow: 0 6px 16px rgba(0,0,0,0.30); }
+.knopf svg { flex: none; }
+
+/* ---------- Ort + Schalter ---------- */
+.ort { display: flex; flex-direction: column; gap: 10px; }
+.ort .zeile { display: flex; align-items: center; gap: 12px; }
+.ort .zeile > b { flex: none; width: 44px; color: #B3B3B8; font-weight: 800; font-size: 14px; }
+.ort .r2-seg { flex: 1; min-height: 52px; }
+.ort .r2-seg button { min-height: 42px; font-size: 14px; }
+.schalter { display: flex; gap: 8px; padding-left: 56px; }
+.schalter button { flex: 1; min-height: 44px; border: 0; border-radius: 999px; background: rgba(255,255,255,0.12); color: #F2F2F2; font-weight: 800; font-size: 14px; cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 6px; -webkit-tap-highlight-color: transparent; transition: transform var(--t-base) var(--e-pop), background-color var(--t-short) var(--e-out), color var(--t-short) var(--e-out); }
+.schalter button:active { transform: scale(0.94); transition-duration: var(--t-tap); }
+.schalter button.an { background: #FFFFFF; color: #1E1430; font-weight: 900; }
+
+/* ---------- Was ist anders? (ein Satz je Variante) ---------- */
+.texte { display: flex; flex-direction: column; gap: 8px; }
+.texte .satz { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 18px; background: rgba(255,255,255,0.04); color: #8A8A90;
+  font-weight: 700; font-size: 15px; line-height: 21px; transition: background-color var(--t-base) var(--e-out), color var(--t-base) var(--e-out); cursor: pointer; }
+.texte .satz i { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-style: normal; font-weight: 900; font-size: 14px;
+  background: rgba(255,255,255,0.10); color: #F2F2F2; transition: background-color var(--t-base) var(--e-out), color var(--t-base) var(--e-out); }
+.texte .satz.an { background: rgba(255,255,255,0.10); color: #F2F2F2; }
+.texte .satz.an i { background: #FFFFFF; color: #1E1430; }
+.hinweis { margin: 0; padding: 10px 14px; border-radius: 14px; background: rgba(255,209,92,0.10); color: #FFD15C; font-weight: 700; font-size: 14px; line-height: 20px; }
+.hinweis[hidden] { display: none; }
+.buehne-rahmen .hinweis { align-self: stretch; }
+.fuss { margin: 4px 0 0; color: #8A8A90; font-weight: 700; font-size: 13px; line-height: 18px; }
+
+/* PC: Varianten-Namen etwas größer (rechte Spalte ist breit genug) */
+@media (min-width: 900px) { .tabs.r2-seg button .na { font-size: 14px; line-height: 17px; } .tabs.r2-seg button .bu { font-size: 22px; } }

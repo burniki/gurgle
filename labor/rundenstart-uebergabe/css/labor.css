@@ -1,0 +1,154 @@
+/* Probier-Labor · „Vom LOS GEHT’S ins Gesicht“
+   Aussehen der Seite rund um die Bühne. Farben, Kurven und Bauteile sind aus der App übernommen
+   (css/style.css :root, css/r2-system.css, css/r2-einstieg.css): weiß gefüllt = ausgewählt, Orange = Hauptknopf,
+   helle Fläche = zweitrangiger Knopf, Schrift Nunito. */
+
+:root {
+  /* Zeiten und Kurven wie in der App (css/style.css) */
+  --t-tap: 90ms;      /* Tipp: Knopf drücken */
+  --t-short: 150ms;   /* kleine Zustandswechsel */
+  --t-base: 240ms;    /* Blätter, Karten, Tabs */
+  --t-sel: 180ms;     /* weiße Auswahl-Platte gleitet */
+  --e-out: cubic-bezier(.2,.8,.2,1);    /* ankommen: schnell rein, weich aus */
+  --e-in: cubic-bezier(.4,0,1,1);       /* gehen: weich los, schnell weg */
+  --e-pop: cubic-bezier(.3,1.5,.5,1);   /* verspielt: schießt kurz übers Ziel */
+  --e-sel: cubic-bezier(.3,1.25,.5,1);  /* Auswahl: ganz sanftes Überschwingen */
+  /* Auswahl-Sprache der App (css/r2-system.css) */
+  --sel-bg: #FFFFFF;                          /* ausgewählt: weiße Fläche */
+  --sel-fg: #1E1430;                          /* Schrift auf Weiß */
+  --sel-shadow: 0 6px 16px rgba(0,0,0,0.30);  /* leichtes Anheben */
+  --sec-bg: rgba(255,255,255,0.12);           /* zweitrangiger Knopf */
+  --primary-bg: #F39A2B;                      /* Hauptknopf Orange */
+  --primary-fg: #2A1600;                      /* Schrift auf Orange */
+  --primary-shadow: 0 6px 16px rgba(243,154,43,0.33);
+  --text: #F2F2F2;                            /* helle Schrift */
+  --text-2: rgba(242,242,242,0.72);           /* leisere Schrift */
+  --k: 0.8;                                   /* Maßstab der Bühne (setzt js/labor.js passend zum Bildschirm) */
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #16111C; color: var(--text); font-family: Nunito, system-ui, sans-serif; -webkit-font-smoothing: antialiased; -webkit-text-size-adjust: 100%; }
+body { min-height: 100vh; }
+button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button:focus-visible, a:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+
+[hidden] { display: none !important; }
+
+/* ---------- Seitenaufbau: Handy = eine Spalte (Bühne gleich unter den Reitern), Computer = links Bedienung, rechts Bühne ---------- */
+.seite { max-width: 1180px; margin: 0 auto; padding: 14px 16px 40px; display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+.kopfteil { display: grid; gap: 10px; }
+.rechts { display: grid; justify-items: center; gap: 10px; }
+.bedienung { display: grid; justify-items: center; gap: 10px; }
+.texte { display: grid; gap: 12px; }
+@media (min-width: 900px) {
+  .seite { grid-template-columns: minmax(360px, 440px) 1fr; grid-template-areas: "kopf buehne" "reiter buehne" "bedienung buehne" "texte buehne"; grid-template-rows: auto auto auto 1fr;
+    column-gap: 48px; row-gap: 16px; padding: 24px 32px; align-items: start; }
+  .kopfteil { grid-area: kopf; } .reiter { grid-area: reiter; } .bedienung { grid-area: bedienung; justify-items: stretch; } .texte { grid-area: texte; }
+  .rechts { grid-area: buehne; position: sticky; top: 24px; }
+  .bedienung .knoepfe { width: 100%; }
+  .bedienung .klein-knoepfe { justify-content: flex-start; }
+}
+
+.zurueck { justify-self: start; display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 14px 0 10px; border-radius: 999px; background: var(--sec-bg); color: var(--text); font-weight: 800; font-size: 15px; text-decoration: none; }
+.zurueck:active { transform: scale(0.94); }
+h1 { text-wrap: balance; margin: 4px 0 0; font-size: 26px; line-height: 1.15; font-weight: 900; letter-spacing: 0.1px; }
+.frage { text-wrap: pretty; margin: 0; font-size: 17px; line-height: 1.4; font-weight: 700; color: var(--text-2); }
+
+/* ---------- Varianten-Reiter: Segment mit gleitender weißer Platte (wie die Modus-Auswahl der Rundenkarte) ---------- */
+.reiter { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); padding: 4px; height: 76px; border-radius: 20px; background: rgba(255,255,255,0.08); }
+.reiter .platte { position: absolute; left: 4px; top: 4px; bottom: 4px; width: calc((100% - 8px) / 3); border-radius: 16px; background: var(--sel-bg); box-shadow: var(--sel-shadow);
+  transition: transform var(--t-sel) var(--e-sel); pointer-events: none; }
+.reiter button { position: relative; z-index: 1; display: grid; align-content: center; justify-items: center; gap: 1px; border-radius: 16px; color: rgba(242,242,242,0.85);
+  transition: color var(--t-short) var(--e-out), transform var(--t-base) var(--e-pop); }
+.reiter button:active { transform: scale(0.94); transition-duration: var(--t-tap); transition-timing-function: var(--e-out); }
+.reiter button b { font-size: 24px; line-height: 1; font-weight: 900; }
+.reiter button span { font-size: 13px; font-weight: 800; line-height: 1.15; text-align: center; padding: 0 4px; }
+.reiter button.an { color: var(--sel-fg); }
+/* gewählt = nur weiße Platte und dunkle Schrift, gleiche Schriftstärke: sonst bricht „Übergabe + Gruß“ beim Antippen plötzlich um */
+/* kleiner Haken am gemerkten Favoriten */
+.reiter button .haken { position: absolute; top: 6px; right: 8px; width: 18px; height: 18px; border-radius: 50%; background: #9CE37A; color: #12300A; display: none; place-items: center; }
+.reiter button.gewaehlt .haken { display: grid; }
+
+/* ---------- Bühne: der echte App-Bildschirm (390 × 844 Punkte), passend verkleinert ---------- */
+.rahmen { position: relative; width: calc(390px * var(--k)); height: calc(844px * var(--k)); border-radius: calc(30px * var(--k)); overflow: hidden;
+  box-shadow: 0 0 0 1.5px rgba(255,255,255,0.14), 0 18px 40px rgba(0,0,0,0.45); background: #0D0D0F; isolation: isolate; }
+.buehne { position: absolute; left: 0; top: 0; width: 390px; height: 844px; transform: scale(var(--k)); transform-origin: 0 0; overflow: hidden; background: #0D0D0F; contain: layout paint;
+  transition: opacity var(--t-base) var(--e-out); }
+/* Vorwärmen direkt nach dem Laden (js/labor.js): der Ablauf läuft einmal fast unsichtbar durch, danach blendet das Bild ein */
+.buehne.vorwaermen { opacity: 0.01; transition: none; }
+.buehne img, .buehne video { position: absolute; display: block; max-width: none; user-select: none; -webkit-user-drag: none; pointer-events: none; }
+.buehne .ebene { position: absolute; left: 0; top: 0; width: 390px; height: 844px; }
+.buehne video { opacity: 0; background: transparent; object-fit: fill; }
+/* Abdunkelung hinter der Rundenkarte (Farbe aus der App) */
+.dunkel { position: absolute; inset: 0; background: rgba(11,7,14,0.8); }
+/* Rundenkarte: Fläche + Griff wie in der App (Verlauf, Ecken 28) */
+#blatt { position: absolute; left: 0; top: 376px; width: 390px; height: 468px; }
+#blatt .flaeche { position: absolute; inset: 0; border-radius: 28px 28px 0 0; background: linear-gradient(rgb(59,45,74), rgb(33,26,41)); }
+#blatt .griff { position: absolute; left: 177px; top: 12px; width: 36px; height: 5px; border-radius: 3px; background: rgba(255,255,255,0.2); }
+/* Das eine Monster, das fliegt (#flug) – in seiner Endlage ist es genau das Gesicht */
+#flug { transform-origin: 0 0; will-change: transform; } /* will-change: der Browser behält das Monster nach dem Vorwärmen groß gezeichnet, so hakt der Abflug am PC weniger */
+#kopf { position: absolute; }
+#kopf svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.tape-label { font-family: 'Permanent Marker', cursive; fill: #D2452E; text-anchor: middle; dominant-baseline: central; }
+/* unsichtbare Tipp-Fläche genau über LOS GEHT’S */
+.tippflaeche { position: absolute; z-index: 20; border-radius: 999px; }
+.buehne-tipp { position: absolute; inset: 0; z-index: 21; display: none; }
+.rahmen.fertig .buehne-tipp { display: block; cursor: pointer; }
+
+/* ---------- Knöpfe unter der Bühne ---------- */
+.knoepfe { display: flex; gap: 10px; width: min(100%, 420px); }
+.knopf { flex: 1; min-height: 56px; white-space: nowrap; border-radius: 999px; display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 0 16px; font-weight: 900; font-size: 17px;
+  transition: transform var(--t-base) var(--e-pop), background-color var(--t-short) var(--e-out), color var(--t-short) var(--e-out); }
+.knopf:active { transform: scale(0.94); transition-duration: var(--t-tap); transition-timing-function: var(--e-out); }
+.knopf.haupt { background: var(--primary-bg); color: var(--primary-fg); box-shadow: var(--primary-shadow); flex: 1.25; }
+.knopf.zweit { background: var(--sec-bg); color: var(--text); font-weight: 800; }
+.knopf.zweit.an { background: var(--sel-bg); color: var(--sel-fg); box-shadow: var(--sel-shadow); }
+.knopf svg { flex: none; }
+.klein-knoepfe { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+.klein { min-height: 44px; padding: 0 16px; border-radius: 999px; background: rgba(255,255,255,0.08); color: var(--text-2); font-weight: 800; font-size: 14px; display: inline-flex; align-items: center; gap: 6px;
+  transition: transform var(--t-base) var(--e-pop); }
+.klein:active { transform: scale(0.94); transition-duration: var(--t-tap); }
+.klein.aus { color: rgba(242,242,242,0.45); }
+
+/* Handy: Kopf etwas kompakter, damit die Bühne schnell im Blick ist */
+@media (max-width: 899px) {
+  /* Reiter bleiben beim Scrollen oben stehen, so kann man unter der Bühne wechseln, ohne hochzuscrollen.
+     Gleiche Farbe wie vorher, nur deckend (Seitenfarbe darunter), und ein schmaler Rand in Seitenfarbe deckt den Rest ab */
+  .reiter { position: sticky; top: 6px; z-index: 30; background: linear-gradient(rgba(255,255,255,0.08), rgba(255,255,255,0.08)), #16111C; box-shadow: 0 0 0 6px #16111C, 0 -12px 0 6px #16111C; }
+  h1 { font-size: 23px; }
+  .frage { font-size: 15.5px; }
+  .zurueck { min-height: 44px; font-size: 14px; }
+}
+/* schmale Handys: die zwei großen Knöpfe untereinander, jeder über die ganze Breite (kein Umbruch im Knopf) */
+@media (max-width: 480px) {
+  .knoepfe { flex-direction: column; }
+  .knopf { white-space: nowrap; }
+}
+
+/* ---------- Texte ---------- */
+.zustand { min-height: 22px; margin: 0; font-size: 14px; font-weight: 800; color: var(--text-2); text-align: center; }
+.karte-text { border-radius: 20px; background: rgba(255,255,255,0.06); padding: 14px 16px; display: grid; gap: 8px; }
+.karte-text h2 { margin: 0; font-size: 18px; font-weight: 900; }
+.karte-text p { margin: 0; font-size: 16px; line-height: 1.4; font-weight: 700; color: var(--text); }
+.messung { display: flex; flex-wrap: wrap; gap: 8px; }
+.pille { display: inline-flex; align-items: center; gap: 6px; min-height: 32px; padding: 0 12px; border-radius: 999px; background: rgba(255,255,255,0.10); font-size: 14px; font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+.pille.neu { background: var(--sel-bg); color: var(--sel-fg); }
+.hinweis { margin: 0; font-size: 14px; line-height: 1.4; font-weight: 700; color: var(--text-2); }
+.hinweis.wenig-bewegung { border-radius: 14px; padding: 10px 12px; background: rgba(255,209,92,0.12); color: #FFE2A0; }
+.gemerkt { display: none; align-items: center; gap: 6px; font-size: 14px; font-weight: 800; color: #9CE37A; }
+.gemerkt.an { display: inline-flex; }
+
+/* ---------- Groß ansehen: Bühne füllt den ganzen Bildschirm (wie in der App) ---------- */
+body.gross { overflow: hidden; }
+body.gross .rahmen { position: fixed; z-index: 50; left: 50%; top: 50%; transform: translate(-50%, -50%); border-radius: 0; box-shadow: none; }
+body.gross .gross-hg { display: block; }
+.gross-hg { display: none; position: fixed; inset: 0; z-index: 49; background: #000; }
+.gross-zu { display: none; position: fixed; z-index: 60; right: 10px; top: 10px; min-height: 44px; padding: 0 14px; border-radius: 999px; background: rgba(22,17,28,0.72); color: #fff; font-weight: 900; font-size: 15px; align-items: center; gap: 6px;
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+body.gross .gross-zu { display: inline-flex; }
+/* im großen Bild: Reiter A/B/C als kleine runde Knöpfe oben links (weiß = gewählt) */
+.gross-reiter { display: none; position: fixed; z-index: 60; left: 10px; top: 10px; gap: 4px; padding: 4px; border-radius: 999px; background: rgba(22,17,28,0.72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+body.gross .gross-reiter { display: flex; }
+.gross-reiter button { width: 40px; height: 40px; border-radius: 50%; font-weight: 900; font-size: 17px; color: #F2F2F2; transition: background-color var(--t-short) var(--e-out), color var(--t-short) var(--e-out), transform var(--t-base) var(--e-pop); }
+.gross-reiter button:active { transform: scale(0.94); transition-duration: var(--t-tap); }
+.gross-reiter button.an { background: var(--sel-bg); color: var(--sel-fg); box-shadow: var(--sel-shadow); }

@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120D16">
+<title>Probe · Hinweis, wenn dein Kind zögert</title>
+<!-- Probier-Snippet (nicht Teil der App). Der Mund, die Zähne und die Augen sind die ECHTEN Bauteile der App:
+     app/util.js, app/mouth.js, app/eyes.js, app/eyes-data.js, app/config.js, app/boss-art.js sind unveränderte Kopien aus gurgel-prototyp/js,
+     app/baked.js ist eine gekürzte Kopie (nur die Bilder, die hier gebraucht werden). Gesteuert wird alles von labor.js. -->
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/labor.css">
+</head>
+<body>
+<div id="page">
+  <!-- linke Spalte (Handy: oben und unten um die Bühne herum) -->
+  <header id="kopf">
+    <a id="zurueck" href="../index.html">← Alle Proben</a>
+    <h1>Hinweis, wenn dein&nbsp;Kind&nbsp;zögert</h1>
+    <p id="frage">Wie soll das Zahnpaar aufleuchten, wenn dein Kind ein paar Sekunden&nbsp;nicht&nbsp;weiterweiß?</p>
+  </header>
+
+  <!-- Varianten-Schalter: eine weiße Platte gleitet unter die gewählte Variante -->
+  <nav id="tabs" role="tablist" aria-label="Varianten">
+    <i id="platte" aria-hidden="true"></i>
+    <button class="tab on" role="tab" data-v="A" aria-selected="true"><b>A</b><span>So wie&nbsp;jetzt</span><em class="haken" aria-hidden="true"></em></button>
+    <button class="tab" role="tab" data-v="B" aria-selected="false"><b>B</b><span>Erst Blick, dann&nbsp;Licht</span><em class="haken" aria-hidden="true"></em></button>
+    <button class="tab" role="tab" data-v="C" aria-selected="false"><b>C</b><span>Atmendes&nbsp;Licht</span><em class="haken" aria-hidden="true"></em></button>
+  </nav>
+
+  <!-- Bühne: echter Rechen-Screen (390 × 844), oben und unten etwas abgeschnitten -->
+  <section id="buehne-box" aria-label="Rechen-Screen zum Ausprobieren">
+    <div id="buehne">
+      <div id="phone">
+        <svg id="scene" viewBox="0 0 390 844" width="390" height="844" aria-hidden="true">
+          <defs id="dynDefs">
+            <!-- Kopie der Filter aus gurgel-prototyp/index.html (der Mund verweist darauf) -->
+            <filter id="blur1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1"/></filter>
+            <filter id="blur3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+            <filter id="glowSoft" x="-80%" y="-80%" width="260%" height="260%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter id="lipShadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="-3" stdDeviation="3" flood-color="#000" flood-opacity="0.6"/>
+            </filter>
+            <filter id="metalShadow" x="-40%" y="-60%" width="180%" height="260%">
+              <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.6"/>
+            </filter>
+            <filter id="plusGlow" x="-120%" y="-120%" width="340%" height="340%">
+              <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#3FE3E0" flood-opacity="0.67" result="g"/>
+              <feDropShadow in="SourceGraphic" dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.6" result="s"/>
+              <feMerge><feMergeNode in="g"/><feMergeNode in="s"/></feMerge>
+            </filter>
+            <filter id="arrowGlow" x="-50%" y="-20%" width="200%" height="140%">
+              <feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#3FE3E0" flood-opacity="0.8" result="g"/>
+              <feDropShadow in="SourceGraphic" dx="0" dy="2" stdDeviation="1.5" flood-color="#1A0A10" flood-opacity="1" result="s"/>
+              <feMerge><feMergeNode in="g"/><feMergeNode in="s"/></feMerge>
+            </filter>
+            <!-- Gesichtsfarbe von Gurgel im Rechner (Werte aus der laufenden App ausgelesen) -->
+            <linearGradient id="gradSkin" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="844">
+              <stop offset="0" stop-color="rgb(65,51,77)"/><stop offset="0.5" stop-color="rgb(38,29,45)"/><stop offset="1" stop-color="rgb(18,13,22)"/>
+            </linearGradient>
+            <radialGradient id="gradBgShine" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(195 0) scale(273 590.8)">
+              <stop offset="0" stop-color="#fff" stop-opacity="0.08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect x="-1600" y="-1600" width="3590" height="4044" fill="url(#gradSkin)"/>
+          <rect x="-1600" y="-1600" width="3590" height="4044" fill="url(#gradBgShine)"/>
+          <g id="face"></g>
+          <g id="fxLayer"></g>
+        </svg>
+        <!-- Modus-Anzeige oben wie in der App -->
+        <div id="modeChip"><svg viewBox="0 0 24 24"><path d="M11 12h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 14"/><path d="m7 18 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 13 6 6"/></svg><span>Geführt · Aufgabe 1/5</span></div>
+        <!-- Zahlen-Tasten wie in der App (Lage und Aussehen aus css/style.css) -->
+        <div id="keypad"></div>
+      </div>
+    </div>
+    <!-- Uhr: wie lange schon kein Tipp -->
+    <div id="uhr" aria-live="off">
+      <div id="uhr-text"><span>Seit dem letzten Tipp</span><b id="uhr-zahl">0,0 s</b></div>
+      <div id="uhr-bahn">
+        <i id="uhr-fuell"></i>
+        <span class="marke" id="m-denkt" style="--at:3"><em>Denkt nach</em></span>
+        <span class="marke" id="m-blick" style="--at:4"><em>Blick</em></span>
+        <span class="marke stark" id="m-hinweis" style="--at:5"><em>Hinweis</em></span>
+        <span class="marke" id="m-bettelt" style="--at:8"><em>Bettelt</em></span>
+      </div>
+    </div>
+  </section>
+
+  <section id="steuer">
+    <button id="nochmal" class="knopf zweit" type="button">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+      <span>Nochmal abspielen</span>
+    </button>
+    <p id="tipp">Tippe selbst wie dein Kind. Jeder Tipp startet die Wartezeit neu. Eine falsche Zahl schaltet den Hinweis sofort ein. Ein Tipp auf die gewählte Variante oben spielt sie auch&nbsp;nochmal&nbsp;ab.</p>
+
+    <div id="warte" role="group" aria-label="Wartezeit bis zum Hinweis">
+      <span class="warte-titel">Hinweis&nbsp;nach</span>
+      <div class="seg" id="warte-seg">
+        <i class="seg-platte" aria-hidden="true"></i>
+        <button type="button" class="on" data-ms="5000">5 s</button>
+        <button type="button" data-ms="3000">3 s</button>
+      </div>
+      <span class="warte-info">In der App sind es 5&nbsp;s. Mit 3&nbsp;s geht das&nbsp;Ausprobieren&nbsp;schneller.</span>
+    </div>
+
+    <ul id="anders" aria-label="Was ist anders">
+      <li data-v="A"><b>A</b><span>So ist es heute: Nach 5 Sekunden sind Ringe und Licht mit einem&nbsp;Schlag&nbsp;da.</span></li>
+      <li data-v="B"><b>B</b><span>Gurgel beugt sich eine Sekunde vorher neugierig zum Zahnpaar. Dann blendet das Licht&nbsp;weich&nbsp;ein.</span></li>
+      <li data-v="C"><b>C</b><span>Das Licht blendet langsam ein. Danach atmet es ruhig: Es wird sanft schwächer und wieder stärker, bis dein&nbsp;Kind&nbsp;tippt.</span></li>
+    </ul>
+
+    <button id="gefaellt" class="knopf haupt" type="button">
+      <span id="gefaellt-text"><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Das gefällt mir</span>
+    </button>
+    <p id="gewaehlt" hidden></p>
+
+    <p id="rm-hinweis" hidden>Auf deinem Gerät ist „Weniger Bewegung“ an. Hier siehst du trotzdem die volle Bewegung. In der App käme bei C nur eine kurze Blende&nbsp;ohne&nbsp;Atmen.</p>
+  </section>
+</div>
+
+<script src="app/util.js"></script>
+<script src="app/baked.js"></script>
+<script src="app/config.js"></script>
+<script src="app/eyes-data.js"></script>
+<script src="app/eyes.js"></script>
+<script src="app/boss-art.js"></script><!-- Krümel-Bilder auf den dreckigen Zähnen -->
+<script src="app/mouth.js"></script>
+<script src="labor.js"></script>
+</body>
+</html>

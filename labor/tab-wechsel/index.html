@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16121C">
+<title>Probe: Tabs unten wechseln</title>
+<!-- Probier-Labor: drei Varianten für den Tab-Wechsel unten zum Fühlen. Läuft ohne Netz direkt aus dem Ordner. -->
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/app-look.css">
+<link rel="stylesheet" href="css/labor.css">
+</head>
+<body>
+
+<!-- weißer Stanzrand um die Monster-Sticker (aus js/r2-profil.js defs(): Umriss wird um N Punkte breiter und weiß) -->
+<svg width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden" aria-hidden="true" focusable="false"><defs>
+  <filter id="r2pDie1" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha" result="a"><feFuncA type="discrete" tableValues="0 0 1 1"/></feComponentTransfer><feMorphology in="a" operator="dilate" radius="1.5" result="d"/><feGaussianBlur in="d" stdDeviation="0.45" result="db"/><feFlood flood-color="#FFFFFF"/><feComposite in2="db" operator="in" result="w"/><feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <filter id="r2pDie3" x="-30%" y="-30%" width="160%" height="160%" color-interpolation-filters="sRGB"><feComponentTransfer in="SourceAlpha" result="a"><feFuncA type="discrete" tableValues="0 0 1 1"/></feComponentTransfer><feMorphology in="a" operator="dilate" radius="3" result="d"/><feGaussianBlur in="d" stdDeviation="0.45" result="db"/><feFlood flood-color="#FFFFFF"/><feComposite in2="db" operator="in" result="w"/><feMerge><feMergeNode in="w"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs></svg>
+
+<main class="lab">
+
+  <header class="lab-kopf">
+    <a class="zurueck" href="../index.html">← Alle Proben</a>
+    <h1>Tabs unten wechseln</h1>
+    <p class="lab-frage">Wie schnell soll die neue Seite kommen, wenn du unten auf einen anderen Tab tippst?</p>
+  </header>
+
+  <!-- die drei Varianten: weiß gefüllt = gerade zu sehen -->
+  <div class="lab-wahl" role="radiogroup" aria-label="Variante" id="wahl">
+    <i class="plate" aria-hidden="true"></i>
+    <button role="radio" data-v="A"><b>A</b><span>So wie jetzt</span><i class="ck" aria-hidden="true"></i></button>
+    <button role="radio" data-v="B"><b>B</b><span>Gleichzeitig</span><i class="ck" aria-hidden="true"></i></button>
+    <button role="radio" data-v="C"><b>C</b><span>Sofort</span><i class="ck" aria-hidden="true"></i></button>
+  </div>
+
+  <!-- das Probe-Handy: echte Tableiste, echte Seiten-Optik. Unten selbst auf die Tabs tippen. -->
+  <section class="lab-buehne" aria-label="Probe-Handy">
+    <div class="lab-box" id="box">
+      <div id="phone">
+        <div class="sh-page" id="page"></div>
+        <nav class="sh-tabbar r2-pbox" id="tabbar" aria-label="Tabs"></nav>
+      </div>
+    </div>
+  </section>
+
+  <div class="lab-knoepfe">
+    <button class="lab-btn sec" id="nochmal"></button>
+    <div class="lab-magbox">
+      <button class="lab-btn main" id="mag"></button>
+      <p class="lab-gemerkt" id="gemerkt" aria-live="polite"></p>
+    </div>
+  </div>
+
+  <p class="lab-mess" id="mess" aria-live="polite">Tippe unten im Handy auf einen anderen Tab.</p>
+
+  <div class="lab-schalter">
+    <button class="lab-row" role="switch" aria-checked="false" data-opt="last">
+      <span class="tx"><b>Handy-Last</b><span>Beim Bauen der Seite hängt das Gerät 0,1&nbsp;Sekunden, wie ein älteres Handy.</span></span><i class="sw" aria-hidden="true"></i>
+    </button>
+    <button class="lab-row" role="switch" aria-checked="false" data-opt="slow">
+      <span class="tx"><b>Zeitlupe</b><span>Alles 4-mal langsamer, damit du die Reihenfolge siehst.</span></span><i class="sw" aria-hidden="true"></i>
+    </button>
+    <button class="lab-row" role="switch" aria-checked="true" data-opt="ton">
+      <span class="tx"><b>Ton</b><span>Leises Klicken beim Tippen, wie in der App.</span></span><i class="sw" aria-hidden="true"></i>
+    </button>
+  </div>
+
+  <ul class="lab-texte" id="texte">
+    <li data-v="A"><b>A</b><span>Erst gleitet die weiße Platte, dann wartet die App kurz. Erst danach kommt die neue Seite. Fertig nach etwa einer halben Sekunde.<small>Zur Monster-Seite geht es auch heute schon ohne Pause.</small></span></li>
+    <li data-v="B"><b>B</b><span>Platte und alte Seite bewegen sich im selben Moment. Die neue Seite blendet gleich danach ruhig ein. Fertig nach etwa einer Viertelsekunde.</span></li>
+    <li data-v="C"><b>C</b><span>Die neue Seite ist sofort da, ohne Blende. Nur die Platte gleitet. So kennt man es von vielen Handy-Apps.</span></li>
+  </ul>
+
+  <div class="lab-tipps">
+    <p class="lab-tipp"><b>Tipp:</b> Am Handy mit „Handy-Last“ testen. Achte darauf: Ruckelt die weiße Platte? Fühlt sich dein Tipp sofort an?</p>
+    <p class="lab-tipp" id="rmHinweis" hidden>Auf deinem Gerät ist „Weniger Bewegung“ an. Hier siehst du die Bewegung trotzdem, damit du vergleichen kannst.</p>
+  </div>
+
+</main>
+
+<script src="js/labor.js"></script>
+</body>
+</html>

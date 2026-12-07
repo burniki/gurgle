@@ -1,0 +1,121 @@
+/* Startseite des Probier-Labors (nur für das Labor, nicht Teil der App).
+   Alle Werte stammen aus dem Spiel, kopiert aus gurgel-prototyp (dort nur gelesen):
+   · Zeiten und Kurven: css/style.css :root
+   · Auswahl-Farben, Knopf-Höhe: css/r2-system.css (oben)
+   · Hauptknopf orange: css/shell.css .sh-btn und css/r2-system.css
+   · Karten-Fläche: css/shell.css .sh-full .sh-card
+   · Hintergrund und Schriftfarben wie in den Proben (dunkles Pflaume, weiß gefüllt = gewählt) */
+
+:root {
+  --t-tap: 90ms;     /* Tipp: Knopf drücken */
+  --t-short: 150ms;  /* kurz: kleine Zustandswechsel */
+  --t-base: 240ms;   /* Basis: Blätter, Karten, Tabs */
+  --e-out: cubic-bezier(.2,.8,.2,1);     /* ankommen: schnell rein, weich aus */
+  --e-pop: cubic-bezier(.3,1.5,.5,1);    /* verspielt: schießt kurz übers Ziel */
+  --e-enter: cubic-bezier(.22,1,.36,1);  /* hereinkommen: sehr weich ausrollend */
+  --press: 0.94;      /* Drücken: Knopf */
+  --press-wide: 0.97; /* Drücken: breite Karten */
+  --stagger: 35ms;    /* Versatz je Karte beim Öffnen der Seite */
+  --sel-bg: #FFFFFF;                         /* Fläche von „ausgewählt“ */
+  --sel-fg: #1E1430;                         /* Schrift auf der weißen Fläche */
+  --sel-shadow: 0 6px 16px rgba(0,0,0,0.30); /* leichtes Anheben */
+  --ok: #3BAA6A;                             /* Grün vom Häkchen „gemerkt“ */
+  --btn-h: 64px;                             /* Hauptknopf-Höhe am Handy */
+  --primary-bg: #F39A2B;                     /* Hauptknopf-Fläche */
+  --primary-fg: #2A1600;                     /* Hauptknopf-Schrift */
+  --primary-shadow: 0 6px 16px rgba(243,154,43,0.33); /* Hauptknopf-Schatten */
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; min-height: 100%; background: #0F0B12; color: #F2F2F2; font-family: Nunito, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+body { overflow-x: hidden; }
+button { font-family: inherit; }
+[hidden] { display: none !important; }
+
+/* ---------- Seite: am Handy eine Spalte ---------- */
+.seite { width: 100%; max-width: 560px; margin: 0 auto; padding: 28px 12px 40px; display: flex; flex-direction: column; gap: 22px; }
+
+.kopf { display: flex; flex-direction: column; gap: 8px; padding: 0 4px; }
+h1 { margin: 0; font-family: 'Baloo 2', Nunito, sans-serif; font-weight: 800; font-size: 34px; line-height: 38px; color: #F2F2F2; }
+.kopf p { margin: 0; font-size: 17px; line-height: 23px; font-weight: 700; color: #C9C3CF; text-wrap: pretty; }
+
+/* ---------- Karten: eine je Probe ---------- */
+.proben { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr; gap: 12px; }
+.proben li { display: flex; }
+
+.probe { position: relative; flex: 1; display: flex; flex-direction: column; gap: 6px; min-height: 148px; padding: 18px 52px 16px 18px; border-radius: 22px;
+  background: rgba(255,255,255,0.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.10); color: inherit; text-decoration: none;
+  transition: transform var(--t-base) var(--e-pop), background-color var(--t-short) var(--e-out); }
+.probe:active { transform: scale(var(--press-wide)); transition-duration: var(--t-tap); transition-timing-function: var(--e-out); }
+.probe:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+@media (hover: hover) { .probe:hover { background: rgba(255,255,255,0.08); } }
+
+.probe .titel { font-family: 'Baloo 2', Nunito, sans-serif; font-weight: 800; font-size: 22px; line-height: 26px; color: #F2F2F2; text-wrap: balance; }
+.probe .frage { font-size: 15px; line-height: 21px; font-weight: 700; color: #B3ADB9; text-wrap: pretty; }
+.probe .pfeil { position: absolute; right: 14px; top: 18px; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,0.08); color: #D9D9DE;
+  transition: transform var(--t-base) var(--e-pop); }
+.probe .pfeil svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+@media (hover: hover) { .probe:hover .pfeil { transform: translateX(3px); } }
+
+/* Stand unten in der Karte: noch offen (leise) oder gewählt (weiß gefüllt mit grünem Häkchen) */
+.stand { margin-top: auto; padding-top: 8px; display: flex; }
+.stand span { display: inline-flex; align-items: center; gap: 8px; min-height: 34px; padding: 0 14px; border-radius: 999px; font-weight: 800; font-size: 14px; line-height: 18px;
+  background: rgba(255,255,255,0.06); color: #8E8796; }
+.stand.gewaehlt span { padding: 0 14px 0 5px; background: var(--sel-bg); color: var(--sel-fg); box-shadow: var(--sel-shadow); }
+.stand .hk { width: 24px; height: 24px; border-radius: 50%; background: var(--ok); display: grid; place-items: center; flex: none; }
+.stand .hk svg { width: 13px; height: 13px; fill: none; stroke: #FFFFFF; stroke-width: 3.4; stroke-linecap: round; stroke-linejoin: round; }
+.stand b { font-family: 'Baloo 2', Nunito, sans-serif; font-weight: 800; font-size: 17px; line-height: 1; padding-top: 2px; }
+
+/* ---------- Meine Auswahl ---------- */
+.auswahl { display: flex; flex-direction: column; gap: 14px; padding: 18px; border-radius: 22px; background: rgba(255,255,255,0.05); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.10); }
+.auswahl-kopf { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+.auswahl h2 { margin: 0; font-family: 'Baloo 2', Nunito, sans-serif; font-weight: 800; font-size: 24px; line-height: 28px; }
+.zaehler { font-weight: 800; font-size: 14px; color: #8E8796; white-space: nowrap; }
+.liste { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+/* am Handy untereinander: Probe leise oben, Wahl darunter (kein Umbruch mitten im Titel neben der Wahl) */
+.liste li { display: flex; flex-direction: column; gap: 2px; padding: 10px 0; font-size: 14px; line-height: 20px; font-weight: 700; color: #B3ADB9; }
+.liste li + li { border-top: 1px solid rgba(255,255,255,0.08); }
+.liste li b { color: #F2F2F2; font-weight: 900; font-size: 16px; line-height: 22px; }
+.leer { margin: 0; font-size: 15px; line-height: 21px; font-weight: 700; color: #8E8796; }
+
+/* Notlösung, falls das Gerät nicht selbst kopieren kann: der Text steht markiert im Feld */
+.notfeld { width: 100%; min-height: 96px; resize: vertical; padding: 12px 14px; border: 2px solid #FFFFFF; border-radius: 16px; background: rgba(0,0,0,0.3); color: #F2F2F2; font: 700 14px/20px Nunito, sans-serif; }
+.nothinweis { margin: 0; font-size: 14px; line-height: 20px; font-weight: 700; color: #B3ADB9; }
+
+/* Hauptknopf (orange), Drücken 90 ms rein, Loslassen federt */
+.sh-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: var(--btn-h); border: 0; border-radius: 999px; font-weight: 900; font-size: 18px; cursor: pointer;
+  background: var(--primary-bg); color: var(--primary-fg); box-shadow: var(--primary-shadow);
+  transition: transform var(--t-base) var(--e-pop), filter var(--t-short) var(--e-out); }
+.sh-btn:active { transform: scale(var(--press)); transition-duration: var(--t-tap); transition-timing-function: var(--e-out); }
+.sh-btn:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+.sh-btn[disabled] { filter: grayscale(1) brightness(0.6); cursor: default; box-shadow: none; }
+.sh-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+/* Symbol wechselt weich, wenn „Kopiert“ erscheint */
+.sh-btn .sym { display: grid; }
+.sh-btn.ok .sym { animation: plopp 360ms var(--e-pop); }
+@keyframes plopp { from { transform: scale(.6); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+/* ---------- Karten kommen beim Öffnen sanft nacheinander herein ---------- */
+.rein .proben li, .rein .auswahl { animation: rein 420ms var(--e-enter) both; animation-delay: calc(var(--i, 0) * var(--stagger)); }
+@keyframes rein { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .rein .proben li, .rein .auswahl { animation: none; }
+  .probe, .sh-btn, .probe .pfeil { transition: none; }
+}
+
+/* ---------- PC: zwei Karten nebeneinander ---------- */
+@media (min-width: 900px) {
+  .seite { max-width: 1120px; padding: 56px 48px 64px; gap: 30px; }
+  h1 { font-size: 46px; line-height: 50px; }
+  .kopf p { font-size: 19px; line-height: 26px; max-width: 640px; }
+  .proben { grid-template-columns: 1fr 1fr; gap: 16px; }
+  .liste li { flex-direction: row; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 15px; line-height: 21px; }
+  .liste li b { text-align: right; }
+  .probe { min-height: 168px; padding: 22px 60px 20px 22px; }
+  .probe .titel { font-size: 24px; line-height: 28px; }
+  .probe .frage { font-size: 16px; line-height: 22px; }
+  .probe .pfeil { right: 18px; top: 22px; }
+  .auswahl { display: grid; grid-template-columns: 1fr 300px; column-gap: 32px; row-gap: 14px; padding: 24px; align-items: start; }
+  .auswahl > :not(.knopf-ecke) { grid-column: 1; }
+  .knopf-ecke { grid-column: 2; grid-row: 1 / span 4; align-self: end; display: flex; flex-direction: column; gap: 10px; }
+}

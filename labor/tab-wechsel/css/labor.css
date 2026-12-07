@@ -1,0 +1,116 @@
+/* Probier-Labor: die Seite um das Probe-Handy herum (Titel, Varianten-Wahl, Knöpfe, Schalter).
+   Gleiche Sprache wie die App: dunkler Grund, Nunito, ausgewählt = WEISS gefüllt mit dunkler Schrift, Hauptknopf = Orange. */
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; min-height: 100%; background: #131018; color: #F2F2F2; font-family: Nunito, system-ui, sans-serif; }
+body { background: radial-gradient(900px 600px at 70% 0%, #2A1E3C 0%, #16121C 60%, #111015 100%) fixed; -webkit-text-size-adjust: 100%; }
+button { font-family: inherit; border: 0; padding: 0; margin: 0; background: none; color: inherit; cursor: pointer; }
+
+/* ---------- Raster: am Handy eine Spalte, am Computer links Bedienung, rechts das Handy ---------- */
+/* Handy: Messung, „Nochmal“ und die Erklär-Sätze direkt unter dem Handy, „Das gefällt mir“ am Ende (nach dem Vergleichen) */
+.lab { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-areas: "kopf" "wahl" "buehne" "mess" "nochmal" "texte" "schalter" "tipp" "mag";
+  gap: 14px; max-width: 520px; margin: 0 auto; padding: 12px 16px 40px; }
+.lab-kopf { grid-area: kopf; }
+.lab-wahl { grid-area: wahl; }
+.lab-buehne { grid-area: buehne; }
+.lab-knoepfe { display: contents; }
+#nochmal { grid-area: nochmal; }
+.lab-magbox { grid-area: mag; display: flex; flex-direction: column; gap: 8px; }
+.lab-mess { grid-area: mess; }
+.lab-schalter { grid-area: schalter; }
+.lab-texte { grid-area: texte; }
+.lab-tipps { grid-area: tipp; }
+/* Computer: links alles zum Bedienen (passt ohne Scrollen auf 900 px Höhe), rechts das Handy */
+@media (min-width: 900px) {
+  .lab { max-width: 1120px; grid-template-columns: minmax(0, 480px) auto; justify-content: center; column-gap: 64px; row-gap: 12px; padding: 14px 32px 10px;
+    grid-template-areas: "kopf buehne" "wahl buehne" "texte buehne" "knoepfe buehne" "mess buehne" "schalter buehne" "tipp buehne" ". buehne"; grid-template-rows: auto auto auto auto auto auto auto 1fr; }
+  .lab-buehne { position: sticky; top: 16px; align-self: start; padding: 0; }
+  .lab-knoepfe { grid-area: knoepfe; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  #nochmal, .lab-magbox { grid-area: auto; }
+  .lab-texte li { padding: 8px 12px; font-size: 14px; line-height: 20px; }
+  .lab-row { min-height: 54px; padding: 7px 16px; }
+  .lab-row .tx span { font-size: 12px; line-height: 16px; }
+  .lab-tipp { padding: 10px 14px; font-size: 13px; line-height: 19px; }
+}
+/* schöne Umbrüche: keine einzelnen Wörter in der letzten Zeile */
+.lab-frage, .lab-texte span, .lab-row .tx span, .lab-tipp, .lab-mess { text-wrap: pretty; }
+
+/* ---------- Kopf ---------- */
+.lab button:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+/* Zurück zur Übersicht aller Proben (gleich wie in den anderen Proben, z. B. taste-loslassen) */
+.lab-kopf { display: flex; flex-direction: column; }
+.zurueck { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px 0 10px; margin-left: -4px; border-radius: 999px; color: #D9D9DE; font-weight: 800; font-size: 15px; text-decoration: none; transition: background-color var(--t-short) var(--e-out), transform var(--t-base) var(--e-pop); }
+.zurueck:hover { background: rgba(255,255,255,0.08); }
+.zurueck:active { transform: scale(0.94); transition-duration: var(--t-tap); transition-timing-function: var(--e-out); }
+.zurueck:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 2px; }
+/* Computer: Link etwas flacher und weniger Luft, damit die linke Spalte weiter ohne Scrollen auf 900 px Höhe passt */
+@media (min-width: 900px) {
+  .lab { padding-top: 8px; row-gap: 10px; }
+  .zurueck { height: 32px; }
+  .lab-kopf h1 { margin-top: 0; }
+}
+.lab h1 { margin: 2px 0 6px; font-weight: 900; font-size: 26px; line-height: 32px; color: #F6EFE2; }
+.lab-frage { margin: 0; font-weight: 700; font-size: 16px; line-height: 22px; color: #D8CCEA; }
+@media (min-width: 900px) { .lab h1 { font-size: 30px; line-height: 36px; } .lab-frage { font-size: 17px; line-height: 24px; } }
+
+/* ---------- Varianten-Wahl: drei große Reiter, eine weiße Platte gleitet (wie in der App) ---------- */
+.lab-wahl { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); height: 68px; padding: 5px; border-radius: 26px; background: rgba(255,255,255,0.10); isolation: isolate; }
+.lab-wahl .plate { position: absolute; left: 0; top: 5px; height: 58px; border-radius: 21px; background: #FFFFFF; box-shadow: 0 6px 16px rgba(0,0,0,0.30); z-index: 0; pointer-events: none;
+  transition: transform 180ms cubic-bezier(.3,1.25,.5,1), width 180ms cubic-bezier(.3,1.25,.5,1); }
+.lab-wahl button { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; border-radius: 21px; color: rgba(242,242,242,0.85);
+  transition: color 150ms cubic-bezier(.2,.8,.2,1), transform 240ms cubic-bezier(.3,1.5,.5,1); }
+.lab-wahl button:active { transform: scale(0.94); transition-duration: 90ms, 90ms; transition-timing-function: cubic-bezier(.2,.8,.2,1); }
+.lab-wahl button b { font-family: 'Baloo 2', Nunito, sans-serif; font-weight: 800; font-size: 24px; line-height: 26px; }
+.lab-wahl button span { font-weight: 900; font-size: 13px; line-height: 16px; white-space: nowrap; }
+.lab-wahl button.on { color: #1E1430; }
+/* kleines Häkchen = „das hast du gewählt“ */
+.lab-wahl .ck { position: absolute; right: 8px; top: 6px; width: 18px; height: 18px; border-radius: 50%; display: none; place-items: center; background: #FFB24A; color: #2A1600; }
+.lab-wahl button.picked .ck { display: grid; animation: labPop 360ms cubic-bezier(.3,1.5,.5,1) both; }
+@keyframes labPop { from { transform: scale(0.6); opacity: 0; } to { transform: none; opacity: 1; } }
+
+/* ---------- Bühne mit dem Probe-Handy ---------- */
+.lab-buehne { display: flex; justify-content: center; padding: 12px 0; }
+.lab-box { position: relative; }
+
+/* ---------- Knöpfe ---------- */
+.lab-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 64px; border-radius: 999px; font-weight: 900; font-size: 18px;
+  transition: transform 240ms cubic-bezier(.3,1.5,.5,1), background-color 150ms cubic-bezier(.2,.8,.2,1); }
+.lab-btn:active { transform: scale(0.97); transition-duration: 90ms; transition-timing-function: cubic-bezier(.2,.8,.2,1); }
+.lab-btn.sec { background: rgba(255,255,255,0.12); color: #F2F2F2; }
+.lab-btn.sec:active { background: rgba(255,255,255,0.18); }
+.lab-btn.main { background: #F39A2B; color: #2A1600; box-shadow: 0 6px 16px rgba(243,154,43,0.33); }
+.lab-btn svg { flex: none; }
+.lab-gemerkt:empty { display: none; }
+.lab-gemerkt { margin: 0; min-height: 22px; text-align: center; font-weight: 800; font-size: 14px; line-height: 20px; color: #B3A8BF; }
+.lab-gemerkt b { color: #FFD15C; }
+
+/* ---------- Messung ---------- */
+.lab-mess { margin: -4px 0 0; text-align: center; font-weight: 800; font-size: 14px; line-height: 20px; color: #B3A8BF; font-variant-numeric: tabular-nums; }
+.lab-mess b { color: #F6EFE2; }
+
+/* ---------- Schalter (Aussehen wie css/r2-system.css .sh-switch) ---------- */
+.lab-schalter { display: flex; flex-direction: column; border-radius: 22px; background: rgba(255,255,255,0.06); padding: 4px 0; }
+.lab-row { display: flex; align-items: center; gap: 14px; width: 100%; min-height: 64px; padding: 10px 16px; text-align: left; }
+.lab-row + .lab-row { box-shadow: inset 0 1px 0 rgba(255,255,255,0.07); }
+.lab-row .tx { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.lab-row .tx b { font-weight: 900; font-size: 16px; line-height: 20px; color: #F2F2F2; }
+.lab-row .tx span { font-weight: 700; font-size: 13px; line-height: 18px; color: #B3A8BF; }
+.sw { position: relative; flex: none; width: 52px; height: 32px; border-radius: 16px; background: rgba(255,255,255,0.16); transition: background-color 150ms cubic-bezier(.2,.8,.2,1); }
+.sw::after { content: ''; position: absolute; left: 3px; top: 3px; width: 26px; height: 26px; border-radius: 13px; background: #B3B3B8; box-shadow: 0 2px 4px rgba(0,0,0,0.25);
+  transition: transform 180ms cubic-bezier(.3,1.25,.5,1), background-color 150ms cubic-bezier(.2,.8,.2,1); }
+.lab-row[aria-checked="true"] .sw { background: #FFFFFF; }
+.lab-row[aria-checked="true"] .sw::after { transform: translateX(20px); background: #1E1430; }
+
+/* ---------- Erklär-Sätze je Variante ---------- */
+.lab-texte { display: flex; flex-direction: column; gap: 6px; margin: 0; padding: 0; list-style: none; }
+.lab-texte li { display: flex; gap: 12px; padding: 10px 14px; border-radius: 18px; font-weight: 700; font-size: 15px; line-height: 21px; color: #A79DB3;
+  transition: background-color 180ms cubic-bezier(.2,.8,.2,1), color 180ms cubic-bezier(.2,.8,.2,1); }
+.lab-texte li b { flex: none; width: 22px; font-family: 'Baloo 2', Nunito, sans-serif; font-weight: 800; font-size: 20px; line-height: 22px; color: inherit; }
+.lab-texte li.on { background: rgba(255,255,255,0.08); color: #F6EFE2; }
+.lab-texte li small { display: block; margin-top: 4px; font-size: 13px; line-height: 18px; color: #B3A8BF; }
+
+/* ---------- Hinweise ---------- */
+.lab-tipp { margin: 0; padding: 12px 16px; border-radius: 18px; background: rgba(255,209,92,0.08); box-shadow: inset 0 0 0 1px rgba(255,209,92,0.22); font-weight: 700; font-size: 14px; line-height: 20px; color: #EDE5F7; }
+.lab-tipp + .lab-tipp { margin-top: 8px; }
+.lab-tipp b { color: #FFD15C; }
+.lab-tipp[hidden] { display: none; }

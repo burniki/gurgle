@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<!-- Probier-Labor · Probe „Vom LOS GEHT’S ins Gesicht“ (Rundenstart: Rundenkarte → Gesicht).
+     Drei Varianten zum Anfassen. Alles hier ist echtes Aussehen aus der App: Bilder und Videos wurden aus der laufenden App
+     aufgenommen (bilder/, medien/), das fliegende Monster ist das echte Bildchen der Rundenkarte als Vektorgrafik (unten im #kopf).
+     A spielt die echte Aufnahme von heute ab. B und C laufen live (Werte stehen kommentiert oben in js/labor.js).
+     Funktioniert als einfacher Ordner (Doppelklick auf index.html) und am Handy. -->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#16111C">
+<title>Probe · Vom LOS GEHT’S ins Gesicht</title>
+<link rel="stylesheet" href="css/schriften.css">
+<link rel="stylesheet" href="css/labor.css">
+<link rel="preload" as="image" href="bilder/reise.webp">
+<link rel="preload" as="image" href="bilder/start.webp">
+</head>
+<body>
+<main class="seite">
+  <header class="kopfteil">
+    <a class="zurueck" href="../index.html"><span aria-hidden="true">←</span> Alle Proben</a>
+    <h1>Vom LOS GEHT’S ins Gesicht</h1>
+    <p class="frage">Soll das kleine Monster auf der Rundenkarte direkt zum großen Gesicht werden, statt dass kurz die&nbsp;Startseite&nbsp;aufblitzt?</p>
+  </header>
+
+  <div class="reiter" role="tablist" aria-label="Variante">
+    <i class="platte" aria-hidden="true"></i>
+      <button role="tab" data-v="A" aria-selected="true"><b>A</b><span>So wie jetzt</span><i class="haken" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i></button>
+    <button role="tab" data-v="B" aria-selected="false"><b>B</b><span>Übergabe</span><i class="haken" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i></button>
+    <button role="tab" data-v="C" aria-selected="false"><b>C</b><span>Übergabe +&nbsp;Gruß</span><i class="haken" aria-hidden="true"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></i></button>
+  </div>
+
+  <div class="rechts">
+    <div class="rahmen" id="rahmen">
+      <div class="buehne" id="buehne" aria-label="Bildschirm der App">
+        <!-- 1 · Spiel-Hintergrund (liegt ganz unten, kommt zum Vorschein, wenn die Reise ausblendet) -->
+        <img src="bilder/spiel-hg.webp" alt="" class="ebene" id="spielHg" width="390" height="844">
+        <!-- 2 · Reise (Lernpfad) mit Abdunkelung -->
+        <div class="ebene" id="reise"><img src="bilder/reise.webp" alt="" class="ebene" width="390" height="844"><div class="dunkel"></div></div>
+        <!-- 3 · Rundenkarte -->
+        <div id="blatt">
+          <div class="flaeche"></div><i class="griff" id="griff"></i>
+          <img src="bilder/karte-inhalt.webp" alt="" id="inhalt" style="left:22px;top:38px;width:346px;height:396px">
+          <img src="bilder/karte-los.webp" alt="" id="losBild" style="left:3px;top:318px;width:384px;height:108px;transform-origin:192px 48px">
+        </div>
+        <!-- 4 · Gesicht (federt bei der Landung als Ganzes) -->
+        <div class="ebene" id="gesicht" style="transform-origin:195px 802px">
+          <img src="bilder/gesicht-hg-rand.webp" alt="" id="gesichtHg" style="left:0;top:-80px;width:390px;height:944px;opacity:0">
+          <!-- 4a · das EINE Monster: startet klein auf dem Platz des Kartenbildchens, landet als Gesicht -->
+          <div class="ebene" id="flug">
+            <div id="kopf" style="left:-80.00px;top:-40.83px;width:572.83px;height:572.83px"><svg id="kopfSvg" aria-hidden="true" focusable="false" viewBox="18.19999999999999 264.736 353.6 353.6" xmlns="http://www.w3.org/2000/svg"><defs><filter id="bf36" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="18"></feGaussianBlur></filter><filter id="rimLight" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+              
+              <feOffset in="SourceAlpha" dx="7" dy="9" result="sh"></feOffset>
+              
+              <feGaussianBlur in="sh" stdDeviation="5" result="shb"></feGaussianBlur>
+              
+              <feComposite in="SourceAlpha" in2="shb" operator="out" result="rimA"></feComposite>
+              
+              <feFlood flood-color="#FFFFFF" flood-opacity="0.32"></feFlood>
+              
+              <feComposite in2="rimA" operator="in" result="rim"></feComposite>
+              
+              <feOffset in="SourceAlpha" dx="-5" dy="-6" result="sh2"></feOffset>
+              
+              <feGaussianBlur in="sh2" stdDeviation="4" result="sh2b"></feGaussianBlur>
+              
+              <feComposite in="SourceAlpha" in2="sh2b" operator="out" result="backA"></feComposite>
+              
+              <feFlood flood-color="#BFD8FF" flood-opacity="0.16"></feFlood>
+              
+              <feComposite in2="backA" operator="in" result="back"></feComposite>
+              
+              <feGaussianBlur in="SourceAlpha" stdDeviation="14" result="bump"></feGaussianBlur>
+              
+              <feSpecularLighting in="bump" surfaceScale="9" specularConstant="0.55" specularExponent="18" lighting-color="#FFFFFF" result="spec">
+                
+                <feDistantLight azimuth="235" elevation="42"></feDistantLight>
+              
+              </feSpecularLighting>
+              
+              <feComposite in="spec" in2="SourceAlpha" operator="in" result="specIn"></feComposite>
+              
+              <feColorMatrix in="specIn" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.28 0" result="specSoft"></feColorMatrix>
+              
+              <feMerge><feMergeNode in="SourceGraphic"></feMergeNode><feMergeNode in="specSoft"></feMergeNode><feMergeNode in="back"></feMergeNode><feMergeNode in="rim"></feMergeNode></feMerge>
+            
+            </filter><filter id="bf10" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5"></feGaussianBlur></filter><filter id="bf26" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="13"></feGaussianBlur></filter><filter id="bf3" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="1.5"></feGaussianBlur></filter><filter id="bf5" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.5"></feGaussianBlur></filter><filter id="bf4" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2"></feGaussianBlur></filter><linearGradient id="gradTapeCard" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FBF1DC" stop-opacity="1"></stop><stop offset="1" stop-color="#EADBBB" stop-opacity="1"></stop></linearGradient></defs><defs><radialGradient id="rg550_s4" gradientUnits="userSpaceOnUse" cx="174.2" cy="374" r="182"><stop offset="0" stop-color="#65507A" stop-opacity="1"></stop><stop offset="0.55" stop-color="#44344F" stop-opacity="1"></stop><stop offset="1" stop-color="#2C2034" stop-opacity="1"></stop></radialGradient><radialGradient id="rg553_s4" cx="0.5" cy="0.44" r="0.5"><stop offset="0" stop-color="#F0609A" stop-opacity="0.95"></stop><stop offset="0.5" stop-color="#F0609A" stop-opacity="0.65"></stop><stop offset="1" stop-color="#F0609A" stop-opacity="0"></stop></radialGradient><linearGradient id="lg554_s4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFCBE0" stop-opacity="0"></stop><stop offset="0.3" stop-color="#FFCBE0" stop-opacity="0.97"></stop><stop offset="0.72" stop-color="#FFCBE0" stop-opacity="0.97"></stop><stop offset="1" stop-color="#FFCBE0" stop-opacity="0"></stop></linearGradient></defs><g><g><g transform=""><g transform="rotate(4 65 310)"><path d="M195,310 H195 C266.8,310 325,368.2 325,440 V454.2 C325,515.95 274.95,566 213.2,566 H176.8 C115.05,566 65,515.95 65,454.2 V440 C65,368.2 123.2,310 195,310 Z" fill="#000" opacity="0.12" transform="translate(0,12)" filter="url(#bf36)" class="sh-back"></path><path d="M195,310 H195 C266.8,310 325,368.2 325,440 V454.2 C325,515.95 274.95,566 213.2,566 H176.8 C115.05,566 65,515.95 65,454.2 V440 C65,368.2 123.2,310 195,310 Z" fill="url(#rg550_s4)" filter="url(#rimLight)"></path><clipPath id="is551_s4"><path d="M195,310 H195 C266.8,310 325,368.2 325,440 V454.2 C325,515.95 274.95,566 213.2,566 H176.8 C115.05,566 65,515.95 65,454.2 V440 C65,368.2 123.2,310 195,310 Z"></path></clipPath><g clip-path="url(#is551_s4)"><path d="M32,277 h326 v322 h-326 Z M195,310 H195 C266.8,310 325,368.2 325,440 V454.2 C325,515.95 274.95,566 213.2,566 H176.8 C115.05,566 65,515.95 65,454.2 V440 C65,368.2 123.2,310 195,310 Z" fill-rule="evenodd" fill="#FFFFFF" opacity="0.2" transform="translate(0,6)" filter="url(#bf10)"></path></g><clipPath id="is552_s4"><path d="M195,310 H195 C266.8,310 325,368.2 325,440 V454.2 C325,515.95 274.95,566 213.2,566 H176.8 C115.05,566 65,515.95 65,454.2 V440 C65,368.2 123.2,310 195,310 Z"></path></clipPath><g clip-path="url(#is552_s4)"><path d="M-2,243 h394 v390 h-394 Z M195,310 H195 C266.8,310 325,368.2 325,440 V454.2 C325,515.95 274.95,566 213.2,566 H176.8 C115.05,566 65,515.95 65,454.2 V440 C65,368.2 123.2,310 195,310 Z" fill-rule="evenodd" fill="#120B16" opacity="0.7" transform="translate(0,-16)" filter="url(#bf26)"></path></g><g display="inline"><ellipse cx="116.59" cy="477.67" rx="48.1" ry="29.82" transform="rotate(8 116.59 477.67)" fill="url(#rg553_s4)" filter="url(#bf3)"></ellipse><ellipse cx="277.08" cy="465.77" rx="42.9" ry="26.6" transform="rotate(-8 277.08 465.77)" fill="url(#rg553_s4)" filter="url(#bf3)"></ellipse><ellipse cx="116.59" cy="489.6" rx="29.82" ry="10.74" transform="rotate(8 116.59 489.6)" fill="#F0609A" fill-opacity="0.25" filter="url(#bf5)"></ellipse><ellipse cx="277.08" cy="476.41" rx="26.6" ry="9.575" transform="rotate(-8 277.08 476.41)" fill="#F0609A" fill-opacity="0.25" filter="url(#bf5)"></ellipse><ellipse cx="110.82" cy="463.36" rx="19.24" ry="7.755" transform="rotate(8 110.82 463.36)" fill="#FFFFFF" fill-opacity="0.18" filter="url(#bf4)"></ellipse><ellipse cx="278.8" cy="453" rx="17.16" ry="6.915" transform="rotate(-8 278.8 453)" fill="#FFFFFF" fill-opacity="0.18" filter="url(#bf4)"></ellipse><path d="M81.73,483.57 L89.08,471.13" stroke="url(#lg554_s4)" stroke-width="2.4" stroke-linecap="round" fill="none" opacity="0.72"></path><path d="M89.84,485.29 L98.98,469.42" stroke="url(#lg554_s4)" stroke-width="2.742" stroke-linecap="round" fill="none" opacity="0.88"></path><path d="M97.82,487 L109.01,467.7" stroke="url(#lg554_s4)" stroke-width="3.357" stroke-linecap="round" fill="none" opacity="1"></path><path d="M105.67,488.28 L119.18,466.41" stroke="url(#lg554_s4)" stroke-width="4.053" stroke-linecap="round" fill="none" opacity="1"></path><path d="M270.9,476.26 L281.53,454.64" stroke="url(#lg554_s4)" stroke-width="3.189" stroke-linecap="round" fill="none" opacity="1"></path><path d="M279.92,474.99 L290.31,455.91" stroke="url(#lg554_s4)" stroke-width="3.117" stroke-linecap="round" fill="none" opacity="1"></path><path d="M289.23,473.3 L298.8,457.61" stroke="url(#lg554_s4)" stroke-width="2.871" stroke-linecap="round" fill="none" opacity="0.88"></path><path d="M298.57,471.6 L307.26,459.3" stroke="url(#lg554_s4)" stroke-width="2.607" stroke-linecap="round" fill="none" opacity="0.72"></path></g><defs><radialGradient id="rg556_s4" cx="0.38" cy="0.32" r="0.65" fx="0.38" fy="0.32"><stop offset="0" stop-color="#FFFAF0" stop-opacity="1"></stop><stop offset="0.55" stop-color="#EADFC9" stop-opacity="1"></stop><stop offset="1" stop-color="#BBA98C" stop-opacity="1"></stop></radialGradient><radialGradient id="rg557_s4" gradientUnits="userSpaceOnUse" cx="-7.904" cy="-27.4" r="56.81" gradientTransform="translate(-7.904,-27.4) scale(1,0.3482) translate(7.904,27.4)"><stop offset="0" stop-color="#65507A" stop-opacity="1"></stop><stop offset="0.5" stop-color="#44344F" stop-opacity="1"></stop><stop offset="1" stop-color="#2C2034" stop-opacity="1"></stop></radialGradient><radialGradient id="rg558_s4" gradientUnits="userSpaceOnUse" cx="-7.904" cy="14.82" r="56.81" gradientTransform="translate(-7.904,14.82) scale(1,0.5174) translate(7.904,-14.82)"><stop offset="0" stop-color="#65507A" stop-opacity="1"></stop><stop offset="0.5" stop-color="#44344F" stop-opacity="1"></stop><stop offset="1" stop-color="#2C2034" stop-opacity="1"></stop></radialGradient><radialGradient id="rg559_s4" cx="0.4" cy="0.35" r="0.5"><stop offset="0" stop-color="#3B3A44" stop-opacity="1"></stop><stop offset="0.8" stop-color="#060608" stop-opacity="1"></stop><stop offset="1" stop-color="#060608" stop-opacity="1"></stop></radialGradient><radialGradient id="rg560_s4" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FF9DB2" stop-opacity="1"></stop><stop offset="0.55" stop-color="#F2466E" stop-opacity="1"></stop><stop offset="1" stop-color="#C42350" stop-opacity="1"></stop></radialGradient><radialGradient id="rg561_s4" cx="0.4" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFE38A" stop-opacity="1"></stop><stop offset="0.6" stop-color="#F7B53A" stop-opacity="1"></stop><stop offset="1" stop-color="#E08A1C" stop-opacity="1"></stop></radialGradient><linearGradient id="lg562_s4" x1="0" y1="-13.49" x2="0" y2="6.422" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2E2234" stop-opacity="1"></stop><stop offset="1" stop-color="#0E0911" stop-opacity="1"></stop></linearGradient><clipPath id="eye555c_s4"><ellipse cx="0" cy="0" rx="49.4" ry="49.4"></ellipse></clipPath><linearGradient id="lg563_s4" x1="0" y1="0" x2="0" y2="76" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF7A93" stop-opacity="1"></stop><stop offset="1" stop-color="#E2365A" stop-opacity="1"></stop></linearGradient><linearGradient id="lg564_s4" x1="0" y1="0" x2="0" y2="82.08" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFD36B" stop-opacity="1"></stop><stop offset="1" stop-color="#F39A2B" stop-opacity="1"></stop></linearGradient><radialGradient id="rg566_s4" cx="0.38" cy="0.32" r="0.65" fx="0.38" fy="0.32"><stop offset="0" stop-color="#FFFAF0" stop-opacity="1"></stop><stop offset="0.55" stop-color="#EADFC9" stop-opacity="1"></stop><stop offset="1" stop-color="#BBA98C" stop-opacity="1"></stop></radialGradient><radialGradient id="rg567_s4" gradientUnits="userSpaceOnUse" cx="-6.448" cy="-22.35" r="46.34" gradientTransform="translate(-6.448,-22.35) scale(1,0.3482) translate(6.448,22.35)"><stop offset="0" stop-color="#65507A" stop-opacity="1"></stop><stop offset="0.5" stop-color="#44344F" stop-opacity="1"></stop><stop offset="1" stop-color="#2C2034" stop-opacity="1"></stop></radialGradient><radialGradient id="rg568_s4" gradientUnits="userSpaceOnUse" cx="-6.448" cy="12.09" r="46.34" gradientTransform="translate(-6.448,12.09) scale(1,0.5174) translate(6.448,-12.09)"><stop offset="0" stop-color="#65507A" stop-opacity="1"></stop><stop offset="0.5" stop-color="#44344F" stop-opacity="1"></stop><stop offset="1" stop-color="#2C2034" stop-opacity="1"></stop></radialGradient><radialGradient id="rg569_s4" cx="0.4" cy="0.35" r="0.5"><stop offset="0" stop-color="#3B3A44" stop-opacity="1"></stop><stop offset="0.8" stop-color="#060608" stop-opacity="1"></stop><stop offset="1" stop-color="#060608" stop-opacity="1"></stop></radialGradient><radialGradient id="rg570_s4" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stop-color="#FF9DB2" stop-opacity="1"></stop><stop offset="0.55" stop-color="#F2466E" stop-opacity="1"></stop><stop offset="1" stop-color="#C42350" stop-opacity="1"></stop></radialGradient><radialGradient id="rg571_s4" cx="0.4" cy="0.3" r="0.8"><stop offset="0" stop-color="#FFE38A" stop-opacity="1"></stop><stop offset="0.6" stop-color="#F7B53A" stop-opacity="1"></stop><stop offset="1" stop-color="#E08A1C" stop-opacity="1"></stop></radialGradient><linearGradient id="lg572_s4" x1="0" y1="-11" x2="0" y2="5.239" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2E2234" stop-opacity="1"></stop><stop offset="1" stop-color="#0E0911" stop-opacity="1"></stop></linearGradient><clipPath id="eye565c_s4"><ellipse cx="0" cy="0" rx="40.3" ry="40.3"></ellipse></clipPath><linearGradient id="lg573_s4" x1="0" y1="0" x2="0" y2="76" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FF7A93" stop-opacity="1"></stop><stop offset="1" stop-color="#E2365A" stop-opacity="1"></stop></linearGradient><linearGradient id="lg574_s4" x1="0" y1="0" x2="0" y2="82.08" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#FFD36B" stop-opacity="1"></stop><stop offset="1" stop-color="#F39A2B" stop-opacity="1"></stop></linearGradient></defs><g class="eye-cheeks"></g><g class="eyes"><g class="eye" transform="translate(140.4,402.92) rotate(0)"><image preserveAspectRatio="none" href="bilder/augen/eye-14-behind.webp" x="-123.64235582715462" y="-123.64235582715462" width="247.28471165430923" height="261.12237635015555" transform="scale(0.9996,0.9996)" style=""></image><g clip-path="url(#eye555c_s4)"><image preserveAspectRatio="none" href="bilder/augen/eye-14-ball.webp" x="-51.42" y="-51.42" width="102.84" height="102.84" transform="scale(0.9996,0.9996)" style=""></image><g transform="translate(0,-8.9908)"><circle fill="url(#rg559_s4)" r="34.09" opacity="1"></circle><ellipse fill="#FFFFFF" fill-opacity="0.9" cx="-10.91" cy="-15" rx="10.91" ry="9.5441" opacity="1"></ellipse><circle fill="#FFFFFF" fill-opacity="0.8" cx="10.57" cy="11.93" r="5.1129" opacity="1"></circle></g><path fill="url(#rg557_s4)" d="M-61.3,-59.4 L-57.3,-25.69 Q0,-26.68 57.3,-43.47 L61.3,-59.4 Z"></path><path fill="#0B070E" d="M-60.76,-25.64 Q0,-26.68 60.76,-44.49 Q0,-17.34 -60.76,-25.64 Z" opacity="1" filter="none"></path><ellipse fill="#FFFFFF" fill-opacity="0.22" cx="-18.77" cy="-32.6" rx="11.86" ry="2.7664" transform="rotate(-8.8 -18.77 -32.6)" opacity="0.1038" filter="url(#bf4)"></ellipse></g></g><g transform="translate(140.4,347.39) rotate(0)"><path fill="none" stroke="#000" opacity="0.4" stroke-linecap="round" d="M-38.67,0 Q0,-14.13 38.67,0" stroke-width="12.84" transform="translate(0,3.952)" filter="url(#bf4)"></path><path fill="none" stroke="url(#lg562_s4)" stroke-linecap="round" d="M-38.67,0 Q0,-14.13 38.67,0" stroke-width="12.84"></path></g><g class="eye" transform="translate(243.1,404.06) rotate(0)"><image preserveAspectRatio="none" href="bilder/augen/eye-10-behind.webp" x="-102.33823764846824" y="-102.33823764846824" width="204.67647529693647" height="215.9650912330216" transform="scale(0.9996,0.9996)" style=""></image><g clip-path="url(#eye565c_s4)"><image preserveAspectRatio="none" href="bilder/augen/eye-10-ball.webp" x="-42.32" y="-42.32" width="84.64" height="84.64" transform="scale(0.9996,0.9996)" style=""></image><g transform="translate(0,-7.3346)"><circle fill="url(#rg569_s4)" r="27.81" opacity="1"></circle><ellipse fill="#FFFFFF" fill-opacity="0.9" cx="-8.8982" cy="-12.24" rx="8.8982" ry="7.786" opacity="1"></ellipse><circle fill="#FFFFFF" fill-opacity="0.8" cx="8.6202" cy="9.7325" r="4.1711" opacity="1"></circle></g><path fill="url(#rg567_s4)" d="M-50.75,-50.3 L-46.75,-35.46 Q0,-21.76 46.75,-20.96 L50.75,-50.3 Z"></path><path fill="#0B070E" d="M-49.57,-36.3 Q0,-21.76 49.57,-20.92 Q0,-14.15 -49.57,-36.3 Z" opacity="1" filter="none"></path></g></g><g transform="translate(243.1,358.76) rotate(0)"><path fill="none" stroke="#000" opacity="0.4" stroke-linecap="round" d="M-31.55,0 Q0,-11.53 31.55,0" stroke-width="10.48" transform="translate(0,3.224)" filter="url(#bf3)"></path><path fill="none" stroke="url(#lg572_s4)" stroke-linecap="round" d="M-31.55,0 Q0,-11.53 31.55,0" stroke-width="10.48"></path></g></g><g class="eye-extras"></g><g id="kopfBand" transform="translate(192.54,511.35) rotate(5)"><polygon points="-73,-22 -68,-25 68,-24 73,-19 68,-12.5 73,-2.5 68,7.5 73,17.5 67,25 -67,24 -73,15 -68,5 -73,-5 -68,-15" fill="#000" opacity="0.35" transform="translate(0,4)" filter="url(#bf5)"></polygon><polygon points="-73,-22 -68,-25 68,-24 73,-19 68,-12.5 73,-2.5 68,7.5 73,17.5 67,25 -67,24 -73,15 -68,5 -73,-5 -68,-15" fill="url(#gradTapeCard)"></polygon><path d="M-40.88,-19 q5.84,19 1.46,38" stroke="#C9B48E" stroke-width="1.5" fill="none" opacity="0.7"></path><text x="0" y="1" class="tape-label" font-size="32px" font-family="Permanent Marker" font-weight="400" fill="rgb(210, 69, 46)">×11</text></g></g></g></g></g></svg></div>
+            <img src="bilder/gesicht-zuege.webp" alt="" id="zuege" style="left:0;top:38px;width:390px;height:322px;opacity:0">
+            <video id="vZwinkern" src="medien/zwinkern.mp4" muted playsinline preload="auto" style="left:0;top:0;width:390px;height:368px"></video>
+          </div>
+          <img src="bilder/band.webp" alt="" id="band" style="left:77px;top:389px;width:235px;height:110px;opacity:0">
+        </div>
+        <!-- 5 · Band-Hinweis aus der App (Augen schauen aufs Band, Ring zeigt das Abziehen) -->
+        <video id="vHinweisWach" src="medien/hinweis-wach.mp4" muted playsinline preload="auto" class="ebene"></video>
+        <video id="vHinweisNeutral" src="medien/hinweis-neutral.mp4" muted playsinline preload="auto" class="ebene"></video>
+        <!-- 6 · A: echte Aufnahme der App von heute -->
+        <video id="vJetzt" src="medien/jetzt.mp4" poster="bilder/start.webp" muted playsinline preload="auto" class="ebene"></video>
+        <!-- Tipp-Flächen -->
+        <button class="tippflaeche" id="tippLos" style="left:24px;top:710px;width:342px;height:64px" aria-label="LOS GEHT’S drücken"></button>
+        <button class="buehne-tipp" id="tippZurueck" aria-label="Zurück zur Rundenkarte"></button>
+      </div>
+    </div>
+    <p class="zustand" id="zustand" aria-live="polite">Bereit: tipp auf LOS GEHT’S!</p>
+  </div>
+
+  <div class="bedienung">
+    <div class="knoepfe">
+      <button class="knopf haupt" id="nochmal"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>Nochmal abspielen</button>
+      <button class="knopf zweit" id="gefaellt"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg><span>Das gefällt mir</span></button>
+    </div>
+    <div class="klein-knoepfe">
+      <button class="klein" id="tonKnopf" aria-pressed="true"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"/><path d="M16 9a5 5 0 0 1 0 6"/><path d="M19.364 18.364a9 9 0 0 0 0-12.728"/></svg><span>Ton an</span></button>
+      <button class="klein" id="grossKnopf"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6"/><path d="m21 3-7 7"/><path d="m3 21 7-7"/><path d="M9 21H3v-6"/></svg><span>Groß ansehen</span></button>
+      <span class="gemerkt" id="gemerkt"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="gemerktText">Gemerkt</span></span>
+    </div>
+  </div>
+
+  <div class="texte">
+    <div class="karte-text">
+      <h2 id="vName">A · So wie jetzt</h2>
+      <p id="vSatz"></p>
+      <div class="messung"><span class="pille" id="vSoll"></span><span class="pille" id="vGemessen" hidden></span></div>
+    </div>
+    <p class="hinweis">Tipp im Bild auf <b>LOS GEHT’S!</b> und schau zu. Danach einmal aufs Bild tippen, dann steht wieder die Karte da. Ton am Handy: Stummschalter&nbsp;aus.</p>
+    <p class="hinweis wenig-bewegung" id="wenigBewegung" hidden>Dein Gerät ist auf „Weniger Bewegung“ gestellt. Hier läuft die Bewegung trotzdem ganz, damit du sie beurteilen&nbsp;kannst.</p>
+  </div>
+</main>
+<div class="gross-hg" aria-hidden="true"></div>
+<div class="gross-reiter" role="group" aria-label="Variante"><button data-v="A">A</button><button data-v="B">B</button><button data-v="C">C</button></div>
+<button class="gross-zu" id="grossZu"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 10 7-7"/><path d="M20 10h-6V4"/><path d="m3 21 7-7"/><path d="M4 14h6v6"/></svg>Klein</button>
+
+<script src="js/toene-daten.js"></script>
+<script src="js/sound.js"></script>
+<script src="js/bewegung.js"></script>
+<script src="js/labor.js"></script>
+</body>
+</html>

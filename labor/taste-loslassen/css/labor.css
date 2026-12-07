@@ -1,0 +1,107 @@
+/* Aufbau der Probier-Seite (nur für diese Probe, nicht Teil der App).
+   Farben und Flächen stammen aus dem Spiel: dunkles Pflaume wie unten im Spielbild, weiß gefüllt = gewählt. */
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { margin: 0; min-height: 100%; background: #0F0B12; color: #F2F2F2; font-family: Nunito, system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+body { overflow-x: hidden; }
+button { font-family: inherit; }
+
+/* ---------- Seite: am Handy eine Spalte ---------- */
+.seite { display: flex; flex-direction: column; gap: 16px; width: 100%; max-width: 480px; margin: 0 auto; padding: 14px 12px 32px; }
+
+.kopf { display: flex; flex-direction: column; gap: 6px; }
+.zurueck { align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px 0 10px; margin-left: -4px; border-radius: 999px; color: #D9D9DE; font-weight: 800; font-size: 15px; text-decoration: none; transition: background-color var(--t-short) var(--e-out), transform var(--t-base) var(--e-pop); }
+.zurueck:hover { background: rgba(255,255,255,0.08); }
+.zurueck:active { transform: scale(var(--press)); transition-duration: var(--t-tap); transition-timing-function: var(--e-out); }
+.zurueck:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 2px; }
+h1 { margin: 2px 0 0; font-family: 'Baloo 2', Nunito, sans-serif; font-weight: 800; font-size: 30px; line-height: 34px; color: #F2F2F2; }
+.frage { margin: 0; font-size: 17px; line-height: 23px; font-weight: 700; color: #C9C3CF; text-wrap: pretty; }
+
+/* ---------- Varianten-Leiste (A / B / C) ---------- */
+.r2-seg button { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; }
+.r2-seg .bu { font-family: 'Baloo 2', Nunito, sans-serif; font-weight: 800; font-size: 26px; line-height: 26px; }
+.r2-seg .nm { font-weight: 800; font-size: 13px; line-height: 16px; white-space: nowrap; }
+.r2-seg button.on .nm { font-weight: 900; }
+/* kleines Häkchen an der Variante, die Agim gemerkt hat */
+.r2-seg .hak { position: absolute; top: 6px; right: 8px; width: 18px; height: 18px; border-radius: 50%; background: #3BAA6A; display: none; place-items: center; }
+.r2-seg .hak svg { width: 12px; height: 12px; fill: none; stroke: #FFFFFF; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.r2-seg button.gewaehlt .hak { display: grid; }
+
+/* ---------- Bühne: der untere Teil des Spielbilds mit dem echten Tastenfeld ---------- */
+.buehne { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: calc(18px * var(--u, 1)); min-height: 268px; padding: 22px 0 26px; border-radius: 28px; overflow: hidden;
+  background: linear-gradient(180deg, #2B2034 0%, #1C1522 46%, #120D16 100%); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.06);
+  touch-action: manipulation; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+
+/* Aufgabe über den Tasten: „Tippe 5 6 2“ (macht das Ausprobieren wie im Spiel: richtig = grün, falsch = rot) */
+.aufgabe { position: relative; height: calc(52px * var(--u, 1)); display: flex; align-items: center; justify-content: center; }
+.aufgabe .teil { display: flex; align-items: center; gap: calc(10px * var(--u, 1)); transition: opacity var(--t-base) var(--e-out); }
+.aufgabe .lbl { font-weight: 800; font-size: calc(16px * var(--u, 1)); color: #B3ADB9; margin-right: 4px; }
+.aufgabe .slot { width: calc(40px * var(--u, 1)); height: calc(48px * var(--u, 1)); border-radius: calc(12px * var(--u, 1)); display: grid; place-items: center; background: rgba(255,255,255,0.07);
+  font-family: 'Baloo 2', Nunito, sans-serif; font-weight: 800; font-size: calc(26px * var(--u, 1)); line-height: 1; color: rgba(242,242,242,0.32); transition: background-color var(--t-short) var(--e-out), color var(--t-short) var(--e-out); }
+.aufgabe .slot.drin { background: rgba(255,255,255,0.16); color: #F2F2F2; }
+.aufgabe .slot.jetzt { box-shadow: inset 0 0 0 2px rgba(255,255,255,0.55); }
+.aufgabe .ansage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 8px; font-weight: 800; font-size: calc(16px * var(--u, 1)); color: #F2F2F2; opacity: 0; transition: opacity var(--t-base) var(--e-out); white-space: nowrap; pointer-events: none; }
+.aufgabe .ansage i { width: 8px; height: 8px; border-radius: 50%; background: #F39A2B; }
+/* nacheinander überblenden (erst weg, dann da), damit sich die beiden Texte nie überlagern */
+.aufgabe .teil, .aufgabe .ansage { transition-duration: 140ms; }
+.aufgabe .teil { transition-delay: 140ms; }
+.aufgabe.vorf .teil { opacity: 0; transition-delay: 0ms; }
+.aufgabe.vorf .ansage { opacity: 1; transition-delay: 140ms; }
+
+/* Tastenfeld: Maße wie im Spiel (js/app.js buildKeypad), am PC etwas größer (--u) */
+.kp { position: relative; flex: none; }
+.kp .key { will-change: transform; touch-action: manipulation; }
+.kp .key:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+.taps { position: absolute; inset: 0; pointer-events: none; }
+
+/* ---------- Abspielen + Schalter ---------- */
+.steuer { display: flex; flex-direction: column; gap: 10px; }
+.schalter { display: flex; gap: 8px; justify-content: center; }
+.chip { display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 16px; border: 0; border-radius: 999px; background: rgba(255,255,255,0.08); color: #D9D9DE; font-weight: 800; font-size: 15px; cursor: pointer;
+  transition: background-color var(--t-short) var(--e-out), color var(--t-short) var(--e-out), transform var(--t-base) var(--e-pop); }
+.chip svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.chip:active { transform: scale(var(--press)); transition-duration: var(--t-tap); transition-timing-function: var(--e-out); }
+.chip.on { background: var(--sel-bg); color: var(--sel-fg); box-shadow: var(--sel-shadow); }
+.chip:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 2px; }
+
+/* ---------- Was ist anders? Ein Satz je Variante ---------- */
+.infos { display: flex; flex-direction: column; gap: 12px; }
+.saetze { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+.saetze li { display: flex; gap: 12px; align-items: flex-start; padding: 10px 12px; border-radius: 16px; color: rgba(242,242,242,0.5); font-size: 15px; line-height: 21px; font-weight: 700; cursor: pointer;
+  transition: color var(--t-short) var(--e-out), background-color var(--t-short) var(--e-out); }
+.saetze li b { flex: none; width: 26px; height: 26px; margin-top: -2px; border-radius: 50%; display: grid; place-items: center; background: rgba(255,255,255,0.08); font-family: 'Baloo 2', Nunito, sans-serif; font-weight: 800; font-size: 15px; line-height: 1; padding-top: 2px;
+  transition: background-color var(--t-short) var(--e-out), color var(--t-short) var(--e-out); }
+.saetze li.on { color: #F2F2F2; background: rgba(255,255,255,0.06); }
+.saetze li.on b { background: var(--sel-bg); color: var(--sel-fg); }
+
+/* ---------- Merken ---------- */
+.merken { display: flex; flex-direction: column; gap: 10px; }
+.gemerkt { margin: 0; display: flex; align-items: center; justify-content: center; gap: 8px; min-height: 24px; font-weight: 800; font-size: 15px; color: #D9D9DE; opacity: 0; transform: translateY(4px);
+  transition: opacity var(--t-base) var(--e-out), transform var(--t-base) var(--e-pop); }
+.gemerkt.da { opacity: 1; transform: none; }
+.gemerkt .hk { width: 22px; height: 22px; border-radius: 50%; background: #3BAA6A; display: grid; place-items: center; flex: none; }
+.gemerkt .hk svg { width: 13px; height: 13px; fill: none; stroke: #FFFFFF; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.hinweis { margin: 0; padding: 10px 14px; border-radius: 14px; background: rgba(255,255,255,0.06); color: #B3ADB9; font-size: 14px; line-height: 20px; font-weight: 700; }
+.tipp { margin: 0; color: #8E8796; font-size: 14px; line-height: 20px; font-weight: 700; text-align: center; text-wrap: pretty; }
+
+/* ---------- PC: zwei Spalten, links Text und Wahl, rechts die große Bühne ---------- */
+@media (min-width: 960px) {
+  .seite { max-width: 1160px; padding: 40px 48px 48px; display: grid; column-gap: 56px; row-gap: 22px;
+    grid-template-columns: minmax(360px, 420px) minmax(520px, 1fr);
+    grid-template-rows: auto auto 1fr auto;
+    grid-template-areas: "kopf kopf" "tabs buehne" "saetze buehne" "merken steuer";
+    min-height: 100vh; align-content: center; }
+  .kopf { grid-area: kopf; } .r2-seg { grid-area: tabs; } .infos { grid-area: saetze; align-self: start; }
+  .buehne { grid-area: buehne; min-height: 470px; }
+  .steuer { grid-area: steuer; } .merken { grid-area: merken; }
+  h1 { font-size: 40px; line-height: 44px; }
+  .frage { font-size: 19px; line-height: 26px; }
+  .steuer { flex-direction: row; align-items: center; }
+  .steuer .sh-btn { flex: 1; }
+  .merken { position: relative; }
+  .gemerkt { position: absolute; left: 0; right: 0; top: 100%; margin-top: 10px; }
+}
+
+/* Ton aus: Schallwellen am Lautsprecher verschwinden */
+#ton .w { transition: opacity var(--t-short) var(--e-out); }
+#ton:not(.on) .w { opacity: 0; }

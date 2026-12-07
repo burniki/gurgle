@@ -1,0 +1,54 @@
+/* Kopie aus der App (Zweig r2-bedienung), Zeilen unverändert übernommen, damit die Probe genauso aussieht und sich genauso bewegt:
+   css/style.css (Zeiten und Kurven, Zahn-Ziffer, Tasten, Putz-Box), css/upgrade.css (Putz-Box), css/r2-food.css (weiße Pille). */
+:root {
+  --t-tap: 90ms;     /* Tipp: Knopf drücken */
+  --t-short: 150ms;  /* kurz: kleine Zustandswechsel (Schalter, Häkchen) */
+  --t-gone: 180ms;   /* Weg: Dinge verschwinden */
+  --t-base: 240ms;   /* Basis: Blätter, Karten, Tabs */
+  --t-move: 360ms;   /* Fahrt: Übergaben zwischen Bildschirmen */
+  --t-show: 700ms;   /* Show: Jubel, kurze Signature-Moves */
+  --t-hero: 1400ms;  /* Held: große Momente (immer überspringbar) */
+  --e-out: cubic-bezier(.2,.8,.2,1);     /* ankommen: schnell rein, weich aus */
+  --e-in: cubic-bezier(.4,0,1,1);        /* gehen: weich los, schnell weg */
+  --e-move: cubic-bezier(.65,0,.35,1);   /* Übergabe von A nach B */
+  --e-pop: cubic-bezier(.3,1.5,.5,1);    /* verspielt: schießt kurz übers Ziel */
+  /* r2 a1-bewegung: Bewegungs-System (Werte wie js/config.js CONFIG.motion – dort mit ändern) */
+  --e-enter: cubic-bezier(.22,1,.36,1);  /* hereinkommen: Seiten, Listen, Blätter – sehr weich ausrollend */
+  --e-sel: cubic-bezier(.3,1.25,.5,1);   /* Auswahl: ganz sanftes Überschwingen der weißen Fläche */
+  --t-sel: 180ms;    /* Auswahl-Platte gleitet */
+  --t-rm: 120ms;     /* „Weniger Bewegung“: nur Überblenden */
+  --press: 0.94;     /* Drücken: Knopf, Karte, Kachel */
+  --press-wide: 0.97; /* Drücken: ganze Zeilen und breite Karten */
+  --bob-px: 2px;     /* Wippen des EINEN gewählten Hauptbilds */
+  --bob-ms: 1400ms;
+  --stagger: 35ms;   /* Versatz je Teil beim Öffnen einer Seite (höchstens 6 Teile) */
+  --sig-title-dim: .25; /* d11: so blass wird der große Monster-Name, solange auf der Startseite ein Signature-Move läuft (1 = gar nicht) */
+}
+.tooth-digit { font-family: Nunito, sans-serif; font-weight: 800; font-size: 28px; text-anchor: middle; dominant-baseline: central; }
+.key { position: absolute; height: 56px; border: 0; border-radius: 18px; background: linear-gradient(var(--key-top, #3A2D40), var(--key-bot, #241A29)); box-shadow: inset 0 2px 2px rgba(255,255,255,0.15), 0 4px 8px rgba(0,0,0,0.5); color: #F2F1F4; font-weight: 800; font-size: 22px; display: grid; place-items: center; cursor: pointer; padding: 0; transition: background var(--t-short) var(--e-out), transform var(--t-tap) var(--e-out); }
+.key:active, .key.down { transform: scale(0.96); }
+.key.ok { background: #3BAA6A; color: #fff; }
+.key.bad { background: rgba(255,107,107,0.2); box-shadow: inset 0 0 0 3px #FF6B6B, 0 4px 8px rgba(0,0,0,0.5); color: #F2F2F2; } /* Board BwikY: #FF6B6B33, Rand 3 #FF6B6B, Ziffer hell */
+.key svg { width: 22px; height: 22px; fill: none; stroke: #D9D9DE; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.up-scrub { position: absolute; width: 0; height: 0; z-index: 30; pointer-events: none; }
+.up-scrub img { position: absolute; max-width: none; opacity: 0; will-change: transform; }
+.up-scrub .sp { position: absolute; width: 30px; height: 5px; border-radius: 3px; background: rgba(255,255,255,0.75); transform: rotate(-42deg); opacity: 0; }
+.up-scrub .s1 { left: -96px; top: 64px; } .up-scrub .s2 { left: -70px; top: 92px; }
+.up-scrub .arc { position: absolute; left: -110px; top: -54px; width: 120px; height: 60px; border-radius: 50%; border-top: 3px solid rgba(255,255,255,0.75); transform: rotate(-12deg); opacity: 0; }
+/* Schaum (Board tGJvc): Blasen Verlauf weiß → Bürstenfarbe, Rand weiß 1 px, Deckkraft 0,85 */
+.up-scrub .fo { position: absolute; border-radius: 50%; background: radial-gradient(50% 50% at 35% 30%, #FFFFFF, var(--c)); box-shadow: inset 0 0 0 1px rgba(255,255,255,0.667); opacity: 0; }
+.up-scrub .spk, .up-scrub .shine { position: absolute; display: block; line-height: 0; opacity: 0; }
+.up-scrub .spk svg, .up-scrub .shine svg { display: block; }
+/* Schrubb-Klammern (Board x8z16 / UkOHs: 16×24, Strich 2,5 weiß 80 %) */
+.up-scrub .br { position: absolute; top: -45px; width: 16px; height: 24px; opacity: 0; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='24' viewBox='-1.5 -1.5 19 27'%3E%3Cpath d='M16 0q-10 12 0 24m-8-21q-8 9 0 18' fill='none' stroke='%23fff' stroke-opacity='.8' stroke-width='2.5' stroke-linecap='round'/%3E%3C/svg%3E") center / 100% 100% no-repeat; }
+.up-scrub .br.l { left: -38.2px; }
+.up-scrub .br.r { left: 27.9px; top: -25px; transform: scaleX(-1); }
+.up-scrub .plus { position: absolute; top: -103px; display: flex; align-items: center; gap: 6px; height: 30px; padding: 0 12px; border-radius: 999px; background: #3FE3E0; color: #0B3B3A; font: 900 13px Nunito, sans-serif; white-space: nowrap; opacity: 0; }
+.up-scrub .fx { position: absolute; left: 0; top: 0; width: 0; height: 0; } /* Halter für Bürste + Effekte; ui-wardrobe.js verkleinert ihn mit der Spiel-Kamera (scale) */
+.up-scrub .fx img { filter: drop-shadow(1.5px 0 0 #FFFFFF) drop-shadow(-1.5px 0 0 #FFFFFF) drop-shadow(0 1.5px 0 #FFFFFF) drop-shadow(0 -1.5px 0 #FFFFFF) drop-shadow(0 4px 4px rgba(20, 6, 20, 0.45)); } /* 1,5px = Breite des hellen Aufkleber-Randes (nur noch Notlösung, wenn das Backen in ui-wardrobe.js nicht klappt) */
+.up-scrub .fx img.baked { filter: none; } /* Rand + Schatten sind schon ins Bild gebacken (ui-wardrobe.js bake) */
+.up-scrub .ring { position: absolute; left: -40px; top: -54px; width: 80px; height: 80px; border-radius: 50%; border: 3px solid rgba(255, 255, 255, 0.95); box-shadow: 0 0 10px rgba(255, 255, 255, 0.6); opacity: 0; pointer-events: none; } /* Blitzblank-Ring um den frisch geputzten Zahn (Mitte 14 px über dem Zahnpunkt) */
+.up-scrub .plus { background: #FFFFFF; color: var(--sel-fg, #1A1420); box-shadow: 0 2px 8px rgba(0,0,0,0.35); }
+.up-scrub .plus svg { stroke: var(--sel-fg, #1A1420); }
+/* Nachbesserung A2K-09: kommt die Bürste waagerecht vom Mundrand (Erklär-Zoom), gibt es keine schrägen Tempo-Striche von unten links */
+.up-scrub.from-side .sp, .up-scrub.from-side .arc { display: none; }

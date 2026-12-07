@@ -1,0 +1,71 @@
+/* Teile der ECHTEN App, kopiert aus gurgel-prototyp (Zweig r2-bedienung, Stand 7.12.), damit die Probe genau so aussieht.
+   Nur die Pfade und die Bühnen-Größe sind angepasst; Farben, Größen, Kurven sind unverändert.
+   Herkunft steht über jedem Block. */
+
+/* ---------- Schrift (css/fonts.css, nur Nunito 700/800/900 latin) ---------- */
+@font-face { font-family: 'Nunito'; font-style: normal; font-weight: 700; font-display: swap; src: url(../schriften/nunito-700-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Nunito'; font-style: normal; font-weight: 800; font-display: swap; src: url(../schriften/nunito-800-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+@font-face { font-family: 'Nunito'; font-style: normal; font-weight: 900; font-display: swap; src: url(../schriften/nunito-900-latin.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD; }
+
+/* ---------- Zeiten und Kurven der App (css/style.css :root) ---------- */
+:root {
+  --t-tap: 90ms;     /* Tipp: Knopf drücken */
+  --t-short: 150ms;  /* kurz: kleine Zustandswechsel */
+  --t-base: 240ms;   /* Basis: Blätter, Karten, Tabs */
+  --e-out: cubic-bezier(.2,.8,.2,1);   /* ankommen: schnell rein, weich aus */
+  --e-pop: cubic-bezier(.3,1.5,.5,1);  /* verspielt: schießt kurz übers Ziel */
+}
+
+/* ---------- App-Rahmen (css/shell.css #shell) ---------- */
+/* In der App ist #shell 390 × 844 groß. Hier zeigt die Bühne einen Ausschnitt von 390 × 512 (Foto der echten App dahinter). */
+#shell {
+  --bg1: #1E1E21; --bg2: #111113; --card: #26262B; --line: rgba(255,255,255,0.08);
+  --txt: #F2F2F2; --sub: #B3B3B8; --mute: #8A8A90; --teal: #3FE3E0; --orange: #F39A2B; --gold: #FFD15C;
+  position: absolute; left: 0; top: 0; width: 390px; height: 512px; pointer-events: none; overflow: hidden;
+  font-family: Nunito, system-ui, sans-serif; color: var(--txt); -webkit-font-smoothing: antialiased;
+  user-select: none; -webkit-user-select: none;
+}
+#shell * { box-sizing: border-box; }
+:where(#shell) button { font-family: inherit; color: inherit; border: 0; background: none; padding: 0; margin: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+#shell .sh-i { display: block; flex: none; }
+
+/* ---------- Kopfzeile der Startseite (css/shell.css .sh-head) ---------- */
+.sh-head { position: absolute; left: 24px; top: 60px; width: 350px; height: 40px; display: flex; justify-content: space-between; align-items: center; }
+
+/* ---------- Bonbon-Zähler, Flug und „+N“ (css/d2-candy.css Zeilen 9 bis 28, unverändert) ---------- */
+.sh-head .d2c-pill { pointer-events: auto; position: relative; margin-left: auto; margin-right: 8px; display: flex; align-items: center; gap: 6px; height: 40px; padding: 0 14px 0 12px; border-radius: 999px;
+  background: rgba(26,14,20,0.45); box-shadow: inset 0 0 0 1px rgba(242,99,156,0.4); color: #F6EFE2; font-weight: 900; font-size: 14px; font-variant-numeric: tabular-nums;
+  transition: opacity 250ms ease, transform 90ms ease; }
+.sh-head .d2c-pill::after { content: ''; position: absolute; inset: -2px 0; }
+.sh-head .d2c-pill svg { color: #F2639C; }
+.sh-head .d2c-pill b { min-width: 1ch; text-align: right; }
+/* jedes gelandete Bonbon: kurzer Hüpfer + pinker Schein (Variante A) */
+.sh-head .d2c-pill.d2c-hit { animation: d2cHit 260ms cubic-bezier(.2,1.6,.4,1); }
+@keyframes d2cHit {
+  0% { transform: scale(1); box-shadow: inset 0 0 0 1px rgba(242,99,156,0.4); }
+  45% { transform: scale(1.14); box-shadow: inset 0 0 0 2px #FF8FC0, 0 0 18px rgba(242,99,156,0.6); }
+  100% { transform: scale(1); box-shadow: inset 0 0 0 1px rgba(242,99,156,0.4); }
+}
+#shell .d2c-fly { position: absolute; z-index: 40; width: 26px; height: 20px; display: grid; place-items: center; pointer-events: none; filter: drop-shadow(0 3px 4px rgba(0,0,0,0.35)); }
+#shell .d2c-fly img { display: block; width: 26px; height: 20px; }
+#shell .d2c-plus { position: absolute; z-index: 41; display: flex; align-items: center; gap: 6px; height: 44px; padding: 0 18px 0 14px; border-radius: 999px; pointer-events: none;
+  background: linear-gradient(#3B2D4A, #211A29); box-shadow: inset 0 0 0 1.5px rgba(255,143,192,0.55), 0 10px 28px rgba(0,0,0,0.45), 0 0 30px rgba(242,99,156,0.35);
+  color: #F6EFE2; font-weight: 900; font-size: 22px; white-space: nowrap; }
+
+/* ---------- Glas-Schild im Tagesaufgaben-Blatt (css/d2-candy.css Zeile 46) ---------- */
+/* Hinweis: Für dieses Schild gibt es in der App KEINE Hüpf-Regel (d2c-hit wirkt nur oben in der Kopfzeile). */
+.d2c-n { display: inline-flex; align-items: center; gap: 4px; height: 26px; padding: 0 10px 0 8px; border-radius: 999px; background: rgba(242,99,156,0.15); box-shadow: inset 0 0 0 1px rgba(242,99,156,0.35); color: #F6EFE2; font-weight: 900; font-size: 14px; }
+
+/* ---------- Auswahl-Leiste wie „Geführt / Allein / Kopf“ (css/r2-einstieg.css .r2-seg, css/shell.css .sh-modes) ---------- */
+/* Ausgewählt = weiße Platte mit dunkler Schrift, sie gleitet zum gewählten Teil (180 ms, wie in der App). */
+.r2-seg { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); padding: 5px; border-radius: 999px; background: rgba(255,255,255,0.10); }
+.r2-seg .plate { position: absolute; left: 5px; top: 5px; bottom: 5px; width: calc((100% - 10px) / 3); border-radius: 999px; background: #FFFFFF; box-shadow: 0 6px 16px rgba(0,0,0,0.30); transition: transform 180ms var(--e-out); pointer-events: none; }
+.r2-seg button { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; border: 0; border-radius: 999px; background: none; padding: 0 6px;
+  color: rgba(242,242,242,0.85); font: 800 13px/16px Nunito, sans-serif; cursor: pointer; -webkit-tap-highlight-color: transparent;
+  transition: color var(--t-short) var(--e-out), transform var(--t-base) var(--e-pop); }
+.r2-seg button.on { color: #1E1430; font-weight: 900; }
+.r2-seg button:active { transform: scale(0.94); transition-duration: var(--t-tap); }
+.r2-seg button:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 2px; }

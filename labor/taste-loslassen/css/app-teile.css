@@ -1,0 +1,53 @@
+/* Teile aus der echten App, damit die Probe genau so aussieht wie das Spiel.
+   Kopiert aus gurgel-prototyp (nur lesen, dort nichts ändern):
+   · Zeiten und Kurven: css/style.css :root (Zeilen 5 bis 25)
+   · Zifferntaste: css/style.css 193 bis 197
+   · Tipp-Kreis: css/style.css 244 bis 245
+   · Auswahl-Leiste mit weißer Platte: css/r2-einstieg.css 150 bis 158 und css/r2-motion.css 18
+   · Knöpfe (Hauptknopf orange, zweitrangig hell): css/r2-system.css 10 bis 20, 32 bis 33, 429 bis 452 */
+
+:root {
+  --t-tap: 90ms;     /* Tipp: Knopf drücken */
+  --t-short: 150ms;  /* kurz: kleine Zustandswechsel */
+  --t-base: 240ms;   /* Basis: Blätter, Karten, Tabs */
+  --e-out: cubic-bezier(.2,.8,.2,1);     /* ankommen: schnell rein, weich aus */
+  --e-pop: cubic-bezier(.3,1.5,.5,1);    /* verspielt: schießt kurz übers Ziel */
+  --e-enter: cubic-bezier(.22,1,.36,1);  /* hereinkommen: sehr weich ausrollend */
+  --e-sel: cubic-bezier(.3,1.25,.5,1);   /* Auswahl: sanftes Überschwingen der weißen Fläche */
+  --t-sel: 180ms;    /* Auswahl-Platte gleitet */
+  --press: 0.94;     /* Drücken: Knopf, Karte, Kachel */
+  --sel-bg: #FFFFFF;                         /* Fläche von „ausgewählt“ */
+  --sel-fg: #1E1430;                         /* Schrift auf der weißen Fläche */
+  --sel-shadow: 0 6px 16px rgba(0,0,0,0.30); /* leichtes Anheben */
+  --sec-bg: rgba(255,255,255,0.12);          /* zweitrangiger Knopf: Fläche */
+  --btn-h: 64px;                             /* Hauptknopf-Höhe am Handy */
+  --primary-bg: #F39A2B;                     /* Hauptknopf-Fläche */
+  --primary-fg: #2A1600;                     /* Hauptknopf-Schrift */
+  --primary-shadow: 0 6px 16px rgba(243,154,43,0.33); /* Hauptknopf-Schatten */
+}
+
+/* ---------- Zifferntaste (genau der Look aus dem Spiel) ----------
+   Einziger Unterschied: die Größe (transform) wird hier per Skript gesetzt, damit die drei Varianten
+   genau gleich behandelt werden. Darum fehlt „transform“ im Übergang; die Farbe läuft wie in der App. */
+.key { position: absolute; height: 56px; border: 0; border-radius: 18px; background: linear-gradient(var(--key-top, #3A2D40), var(--key-bot, #241A29)); box-shadow: inset 0 2px 2px rgba(255,255,255,0.15), 0 4px 8px rgba(0,0,0,0.5); color: #F2F1F4; font-weight: 800; font-size: 22px; display: grid; place-items: center; cursor: pointer; padding: 0; transition: background var(--t-short) var(--e-out); }
+.key.ok { background: #3BAA6A; color: #fff; }
+.key.bad { background: rgba(255,107,107,0.2); box-shadow: inset 0 0 0 3px #FF6B6B, 0 4px 8px rgba(0,0,0,0.5); color: #F2F2F2; }
+
+/* ---------- Tipp-Kreis (zeigt bei der Vorführung, wo der Finger tippt) ---------- */
+.tap { position: absolute; width: 56px; height: 56px; margin: -28px 0 0 -28px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.7); background: rgba(255,255,255,0.10); animation: tap 0.45s ease-out forwards; pointer-events: none; }
+@keyframes tap { from { transform: scale(0.6); opacity: 1; } to { transform: scale(1.15); opacity: 0; } }
+
+/* ---------- Auswahl-Leiste: gewählt = weiße Fläche, gleitet mit sanftem Überschwingen ---------- */
+.r2-seg { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; padding: 4px; height: 76px; box-sizing: border-box; border-radius: 20px; background: rgba(255,255,255,0.08); }
+.r2-seg .plate { position: absolute; left: 4px; top: 4px; bottom: 4px; width: calc((100% - 8px) / 3); border-radius: 16px; background: var(--sel-bg); box-shadow: var(--sel-shadow); transition: transform var(--t-sel) var(--e-sel); pointer-events: none; }
+.r2-seg button { position: relative; z-index: 1; border: 0; border-radius: 16px; background: none; box-shadow: none; color: rgba(242,242,242,0.85); cursor: pointer; padding: 0 4px; transition: color var(--t-short) var(--e-out); -webkit-tap-highlight-color: transparent; }
+.r2-seg button.on { color: var(--sel-fg); }
+.r2-seg button:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 2px; }
+
+/* ---------- Knöpfe: Drücken 90 ms rein, Loslassen federt (Regel R2) ---------- */
+.sh-btn { display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: var(--btn-h); border: 0; border-radius: 999px; font-family: inherit; font-weight: 900; font-size: 18px; cursor: pointer; -webkit-tap-highlight-color: transparent; transition: transform var(--t-base) var(--e-pop), filter var(--t-short) var(--e-out), background-color var(--t-short) var(--e-out); }
+.sh-btn:active { transform: scale(var(--press)); transition-duration: var(--t-tap); transition-timing-function: var(--e-out); }
+.sh-btn.haupt { background: var(--primary-bg); color: var(--primary-fg); box-shadow: var(--primary-shadow); }
+.sh-btn.r2-sec { background: var(--sec-bg); color: #F2F2F2; box-shadow: none; font-weight: 800; font-size: 17px; }
+.sh-btn svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linejoin: round; stroke-linecap: round; flex: none; }
+.sh-btn:focus-visible { outline: 3px solid #FFFFFF; outline-offset: 3px; }

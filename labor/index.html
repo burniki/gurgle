@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F0B12">
+<!-- Startseite des Probier-Labors: eine Karte je Probe, darunter „Meine Auswahl“ zum Kopieren.
+     Läuft offline aus dem Ordner. Die Wahl jeder Probe steht im Speicher „labor-wahl“ = { probe: Variante }. -->
+<title>Probier-Labor</title>
+<link rel="stylesheet" href="_start/css/schriften.css">
+<link rel="stylesheet" href="_start/css/start.css">
+</head>
+<body>
+<main class="seite">
+
+  <header class="kopf">
+    <h1>Probier-Labor</h1>
+    <p>Tipp eine Probe an, spiel die Varianten durch und drück bei der besten auf Das&nbsp;gefällt&nbsp;mir.</p>
+  </header>
+
+  <!-- Eine Karte je Probe. Die Links gehen auch ohne Skript; das Skript füllt nur den Stand unten in der Karte. -->
+  <ul class="proben">
+    <li style="--i:0"><a class="probe" href="tasten-sperre/index.html" data-id="tasten-sperre">
+      <span class="titel">Tippen, während Gurgel&nbsp;putzt</span>
+      <span class="frage">Was soll passieren, wenn dein Kind schon die nächste Ziffer tippt, während die Bürste&nbsp;noch&nbsp;putzt?</span>
+      <span class="stand"><span>Noch nicht gewählt</span></span>
+      <i class="pfeil" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></i>
+    </a></li>
+    <li style="--i:1"><a class="probe" href="hilfe-zoegern/index.html" data-id="hilfe-zoegern">
+      <span class="titel">Hinweis, wenn dein Kind&nbsp;zögert</span>
+      <span class="frage">Wie soll das Zahnpaar aufleuchten, wenn dein Kind ein paar Sekunden&nbsp;nicht&nbsp;weiterweiß?</span>
+      <span class="stand"><span>Noch nicht gewählt</span></span>
+      <i class="pfeil" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></i>
+    </a></li>
+    <li style="--i:2"><a class="probe" href="rundenstart-uebergabe/index.html" data-id="rundenstart-uebergabe">
+      <span class="titel">Vom LOS GEHT’S ins&nbsp;Gesicht</span>
+      <span class="frage">Soll das kleine Monster auf der Rundenkarte direkt zum großen Gesicht werden, statt dass kurz die&nbsp;Startseite&nbsp;aufblitzt?</span>
+      <span class="stand"><span>Noch nicht gewählt</span></span>
+      <i class="pfeil" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></i>
+    </a></li>
+    <li style="--i:3"><a class="probe" href="tab-wechsel/index.html" data-id="tab-wechsel">
+      <span class="titel">Tabs unten&nbsp;wechseln</span>
+      <span class="frage">Wie schnell soll die neue Seite kommen, wenn du unten auf einen anderen&nbsp;Tab&nbsp;tippst?</span>
+      <span class="stand"><span>Noch nicht gewählt</span></span>
+      <i class="pfeil" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></i>
+    </a></li>
+    <li style="--i:4"><a class="probe" href="taste-loslassen/index.html" data-id="taste-loslassen">
+      <span class="titel">Taste federt&nbsp;zurück</span>
+      <span class="frage">Wie soll sich eine Zifferntaste anfühlen, wenn du den&nbsp;Finger&nbsp;loslässt?</span>
+      <span class="stand"><span>Noch nicht gewählt</span></span>
+      <i class="pfeil" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></i>
+    </a></li>
+    <li style="--i:5"><a class="probe" href="boss-kauen/index.html" data-id="boss-kauen">
+      <span class="titel">Wie der Karies-Boss&nbsp;kaut</span>
+      <span class="frage">Soll der Boss wenige kräftige Bisse machen oder viele&nbsp;schnelle&nbsp;kleine?</span>
+      <span class="stand"><span>Noch nicht gewählt</span></span>
+      <i class="pfeil" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></i>
+    </a></li>
+    <li style="--i:6"><a class="probe" href="bonbon-flug/index.html" data-id="bonbon-flug">
+      <span class="titel">Bonbons fliegen ins&nbsp;Glas</span>
+      <span class="frage">Wie sollen die Bonbons ins Glas fliegen, und wie soll das Glas&nbsp;sie&nbsp;auffangen?</span>
+      <span class="stand"><span>Noch nicht gewählt</span></span>
+      <i class="pfeil" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></i>
+    </a></li>
+  </ul>
+
+  <!-- Alle Wahlen als Text, dazu Kopieren für den Chat -->
+  <section class="auswahl" style="--i:7" aria-labelledby="auswahlTitel">
+    <div class="auswahl-kopf">
+      <h2 id="auswahlTitel">Meine Auswahl</h2>
+      <span class="zaehler" id="zaehler">0 von 7 gewählt</span>
+    </div>
+    <p class="leer" id="leer">Noch nichts gewählt. Sobald du in einer Probe auf Das gefällt mir drückst, steht&nbsp;es&nbsp;hier.</p>
+    <ul class="liste" id="liste" hidden></ul>
+    <textarea class="notfeld" id="notfeld" readonly hidden aria-label="Text zum Kopieren"></textarea>
+    <p class="nothinweis" id="nothinweis" hidden>Kopieren ging hier nicht von allein. Der Text ist markiert: halte den Finger drauf und&nbsp;wähle&nbsp;Kopieren.</p>
+    <div class="knopf-ecke">
+      <button class="sh-btn" id="kopieren" type="button" disabled>
+        <span class="sym" id="kopierSym" aria-hidden="true"></span><span id="kopierText">Kopieren</span>
+      </button>
+    </div>
+  </section>
+
+</main>
+<script src="_start/js/start.js"></script>
+</body>
+</html>
