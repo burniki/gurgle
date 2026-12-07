@@ -7,6 +7,7 @@
 <!-- Startseite des Probier-Labors: eine Karte je Probe, darunter „Meine Auswahl“ zum Kopieren.
      Läuft offline aus dem Ordner. Die Wahl jeder Probe steht im Speicher „labor-wahl“ = { probe: Variante }. -->
 <title>Probier-Labor</title>
+<link rel="icon" href="data:,">
 <link rel="stylesheet" href="_start/css/schriften.css">
 <link rel="stylesheet" href="_start/css/start.css">
 </head>
@@ -62,13 +63,19 @@
       <span class="stand"><span>Noch nicht gewählt</span></span>
       <i class="pfeil" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></i>
     </a></li>
+    <li style="--i:7"><a class="probe" href="hinweis-farbe/index.html" data-id="hinweis-farbe">
+      <span class="titel">Farbe vom Hinweis&#8209;Rahmen</span>
+      <span class="frage">In welcher Farbe soll der Hinweis-Rahmen um die Zähne leuchten, damit man&nbsp;ihn&nbsp;gut&nbsp;sieht?</span>
+      <span class="stand"><span>Noch nicht gewählt</span></span>
+      <i class="pfeil" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></svg></i>
+    </a></li>
   </ul>
 
   <!-- Alle Wahlen als Text, dazu Kopieren für den Chat -->
-  <section class="auswahl" style="--i:7" aria-labelledby="auswahlTitel">
+  <section class="auswahl" style="--i:8" aria-labelledby="auswahlTitel">
     <div class="auswahl-kopf">
       <h2 id="auswahlTitel">Meine Auswahl</h2>
-      <span class="zaehler" id="zaehler">0 von 7 gewählt</span>
+      <span class="zaehler" id="zaehler">0 von 8 gewählt</span>
     </div>
     <p class="leer" id="leer">Noch nichts gewählt. Sobald du in einer Probe auf Das gefällt mir drückst, steht&nbsp;es&nbsp;hier.</p>
     <ul class="liste" id="liste" hidden></ul>

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#120D16">
+<title>Probe · Farbe vom Hinweis-Rahmen</title>
+<!-- Probier-Snippet (nicht Teil der App). Der Mund, die Zähne und die Augen sind die ECHTEN Bauteile der App:
+     app/util.js, app/mouth.js, app/eyes.js, app/eyes-data.js, app/config.js, app/boss-art.js sind Kopien aus gurgel-prototyp/js
+     (über die Probe hilfe-zoegern), app/baked.js ist gekürzt. Gesteuert wird alles von labor.js.
+     Die Kontrast-Zahlen unter der Bühne stehen in messung.js und werden von _pruefen/messen.js aus echten Bildpunkten gemessen. -->
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/labor.css">
+</head>
+<body>
+<div id="page">
+  <header id="kopf">
+    <a id="zurueck" href="../index.html">← Alle Proben</a>
+    <h1>Farbe vom Hinweis&#8209;Rahmen</h1>
+    <p id="frage">In welcher Farbe soll der Hinweis-Rahmen um die Zähne&nbsp;leuchten?</p>
+  </header>
+
+  <!-- Varianten-Schalter: eine weiße Platte gleitet unter die gewählte Variante. Das kleine Muster zeigt den Rahmen auf Mund-Rot. -->
+  <nav id="tabs" role="tablist" aria-label="Varianten">
+    <i id="platte" aria-hidden="true"></i>
+    <button class="tab on" role="tab" data-v="A" aria-selected="true"><b>A</b><i class="muster" aria-hidden="true"></i><span>So wie jetzt&nbsp;(weiß)</span><em class="haken" aria-hidden="true"></em></button>
+    <button class="tab" role="tab" data-v="B" aria-selected="false"><b>B</b><i class="muster" aria-hidden="true"></i><span>Gold mit dunkler&nbsp;Kante</span><em class="haken" aria-hidden="true"></em></button>
+    <button class="tab" role="tab" data-v="C" aria-selected="false"><b>C</b><i class="muster" aria-hidden="true"></i><span>Blau mit dunkler&nbsp;Kante</span><em class="haken" aria-hidden="true"></em></button>
+  </nav>
+
+  <!-- Bühne: echter Rechen-Screen (390 × 844), nur der Ausschnitt mit Augen und Mund -->
+  <section id="buehne-box" aria-label="Rechen-Screen mit Hinweis">
+    <div id="buehne">
+      <div id="phone">
+        <svg id="scene" viewBox="0 0 390 844" width="390" height="844" aria-hidden="true">
+          <defs id="dynDefs">
+            <!-- Kopie der Filter aus gurgel-prototyp/index.html (der Mund verweist darauf) -->
+            <filter id="blur1" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1"/></filter>
+            <filter id="blur3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3"/></filter>
+            <filter id="glowSoft" x="-80%" y="-80%" width="260%" height="260%">
+              <feGaussianBlur in="SourceGraphic" stdDeviation="3" result="b"/>
+              <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+            </filter>
+            <filter id="lipShadow" x="-20%" y="-20%" width="140%" height="140%">
+              <feDropShadow dx="0" dy="-3" stdDeviation="3" flood-color="#000" flood-opacity="0.6"/>
+            </filter>
+            <filter id="metalShadow" x="-40%" y="-60%" width="180%" height="260%">
+              <feDropShadow dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.6"/>
+            </filter>
+            <filter id="plusGlow" x="-120%" y="-120%" width="340%" height="340%">
+              <feDropShadow dx="0" dy="0" stdDeviation="8" flood-color="#3FE3E0" flood-opacity="0.67" result="g"/>
+              <feDropShadow in="SourceGraphic" dx="0" dy="2" stdDeviation="2" flood-color="#000" flood-opacity="0.6" result="s"/>
+              <feMerge><feMergeNode in="g"/><feMergeNode in="s"/></feMerge>
+            </filter>
+            <filter id="arrowGlow" x="-50%" y="-20%" width="200%" height="140%">
+              <feDropShadow dx="0" dy="0" stdDeviation="5" flood-color="#3FE3E0" flood-opacity="0.8" result="g"/>
+              <feDropShadow in="SourceGraphic" dx="0" dy="2" stdDeviation="1.5" flood-color="#1A0A10" flood-opacity="1" result="s"/>
+              <feMerge><feMergeNode in="g"/><feMergeNode in="s"/></feMerge>
+            </filter>
+            <!-- Gesichtsfarbe von Gurgel im Rechner (Werte aus der laufenden App ausgelesen) -->
+            <linearGradient id="gradSkin" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="844">
+              <stop offset="0" stop-color="rgb(65,51,77)"/><stop offset="0.5" stop-color="rgb(38,29,45)"/><stop offset="1" stop-color="rgb(18,13,22)"/>
+            </linearGradient>
+            <radialGradient id="gradBgShine" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1" gradientTransform="translate(195 0) scale(273 590.8)">
+              <stop offset="0" stop-color="#fff" stop-opacity="0.08"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <rect x="-1600" y="-1600" width="3590" height="4044" fill="url(#gradSkin)"/>
+          <rect x="-1600" y="-1600" width="3590" height="4044" fill="url(#gradBgShine)"/>
+          <g id="face"></g>
+          <g id="fxLayer"></g>
+        </svg>
+        <!-- Modus-Anzeige oben wie in der App (nur am Computer im Ausschnitt) -->
+        <div id="modeChip"><svg viewBox="0 0 24 24"><path d="M11 12h2a2 2 0 1 0 0-4h-3c-.6 0-1.1.2-1.4.6L3 14"/><path d="m7 18 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 13 6 6"/></svg><span>Geführt · Aufgabe 1/5</span></div>
+      </div>
+    </div>
+
+    <!-- direkt unter der Bühne: Hinweis neu einblenden + Leuchten an/aus -->
+    <div id="schnell">
+      <button id="nochmal" class="knopf zweit" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+        <span>Hinweis&nbsp;nochmal</span>
+      </button>
+      <div class="schalter" role="group" aria-label="Leuchten um den Rahmen">
+        <span class="schalter-titel" aria-hidden="true">Leuchten</span>
+        <div class="seg" id="leuchten-seg">
+          <i class="seg-platte" aria-hidden="true"></i>
+          <button type="button" data-an="0" class="on" aria-pressed="true" aria-label="Leuchten aus">Aus</button>
+          <button type="button" data-an="1" aria-pressed="false" aria-label="Leuchten an">An</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="steuer">
+    <!-- Welche Zähne leuchten: ein Paar in der Mitte oder ein Paar mit der Lücke am Rand -->
+    <div id="paar" class="leiste" role="group" aria-label="Welches Zahnpaar">
+      <span class="leiste-titel">Zahnpaar</span>
+      <div class="seg" id="paar-seg">
+        <i class="seg-platte" aria-hidden="true"></i>
+        <button type="button" data-p="mitte" class="on" aria-pressed="true">Mitte</button>
+        <button type="button" data-p="luecke" aria-pressed="false">Mit Lücke</button>
+      </div>
+      <span class="leiste-info">Oben leuchtet das Zahnpaar, unten der Zahn für die Antwort. Mit Lücke siehst du auch den Rahmen um die&nbsp;leere&nbsp;Stelle.</span>
+    </div>
+
+    <!-- Kontrast: gemessen an echten Bildpunkten der Bühne (messung.js) -->
+    <section id="kontrast" aria-labelledby="kontrastTitel">
+      <h2 id="kontrastTitel">Wie gut hebt sich der Rahmen&nbsp;ab?</h2>
+      <table id="ktab">
+        <thead><tr><th scope="col"><span class="vh">Fläche neben dem Rahmen</span></th><th scope="col" data-v="A">A</th><th scope="col" data-v="B">B</th><th scope="col" data-v="C">C</th></tr></thead>
+        <tbody id="kbody"></tbody>
+      </table>
+      <p id="kinfo">Ab 3&nbsp;:&nbsp;1 ist ein Rahmen gut zu erkennen, auch für Kinder, die schlechter sehen. Gemessen an echten Bildpunkten der Bühne, jeweils an der schwächsten&nbsp;Stelle.</p>
+      <p id="kinfo2">Bei B und C zählt der Teil des Rahmens, der sich mehr abhebt: die dunkle Kante oder die&nbsp;Farbe.</p>
+    </section>
+
+    <ul id="anders" aria-label="Was ist anders">
+      <li data-v="A"><b>A</b><span>So ist es heute: ein dünner weißer Rahmen. Auf den hellen Zähnen ist er kaum zu&nbsp;sehen.</span></li>
+      <li data-v="B"><b>B</b><span>Gold, die Farbe, die in der App schon für Tipps steht. Eine dunkle Kante innen und außen trennt es vom Zahn und&nbsp;vom&nbsp;Mund.</span></li>
+      <li data-v="C"><b>C</b><span>Ein kräftiges Blau als Gegenfarbe zum roten Mund. Auch hier trennt eine dunkle Kante innen und außen die Farbe von&nbsp;Zahn&nbsp;und&nbsp;Mund.</span></li>
+    </ul>
+
+    <button id="gefaellt" class="knopf haupt" type="button">
+      <span id="gefaellt-text"><svg class="ok" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Das gefällt mir</span>
+    </button>
+    <p id="gewaehlt" hidden></p>
+  </section>
+</div>
+
+<script src="app/util.js"></script>
+<script src="app/baked.js"></script>
+<script src="app/config.js"></script>
+<script src="app/eyes-data.js"></script>
+<script src="app/eyes.js"></script>
+<script src="app/boss-art.js"></script><!-- Krümel-Bilder auf den dreckigen Zähnen -->
+<script src="app/mouth.js"></script>
+<script src="messung.js"></script>
+<script src="labor.js"></script>
+</body>
+</html>

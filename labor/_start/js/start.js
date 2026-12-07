@@ -13,6 +13,7 @@
     'taste-loslassen':       { titel: 'Taste federt zurück',            v: { A: 'So wie jetzt', B: 'Kleiner Hüpfer', C: 'Weiche Feder' } },
     'boss-kauen':            { titel: 'Wie der Karies-Boss kaut',       v: { A: '3 kräftige', B: '4 mittlere', C: '6 kleine' } },
     'bonbon-flug':           { titel: 'Bonbons fliegen ins Glas',       v: { A: 'So wie jetzt', B: 'Schwung und Feder', C: 'Knackig ohne Schwung' } },
+    'hinweis-farbe':         { titel: 'Farbe vom Hinweis-Rahmen',       v: { A: 'So wie jetzt (weiß)', B: 'Gold mit dunkler Kante', C: 'Blau mit dunkler Kante' } },
   };
   const REIHE = Object.keys(PROBEN);
 
